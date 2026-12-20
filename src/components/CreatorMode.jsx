@@ -5,8 +5,10 @@ import { FiFacebook, FiInstagram, FiYoutube, FiGlobe, FiMail, FiDownload, FiArro
 import { FaPinterestP } from 'react-icons/fa';
 import CLIENT_IMAGES from './clientWorkImages';
 import HERO_BG from './heroBg';
+import STUDIO_BG from './studioBg';
 
-/* ═══ v4 MOTION GRAPHICS — cinematic 3D type, fluid light, orange system ═══ */
+/* ═══ v5 MOTION GRAPHICS — fixed letters, balanced type ═══ */
+/* v4 — cinematic 3D type, fluid light, orange system ═══ */
 const GOLD='#f6c26b', ORANGE='#ff6a00', PINK='#ff4ecd', CYAN='#4cd7f6';
 const EASE=[0.16,1,0.3,1];
 const css=`
@@ -25,6 +27,14 @@ const css=`
 .v4-card:hover{transform:translateY(-10px) rotate(-1deg) scale(1.015);box-shadow:0 34px 90px -22px rgba(255,106,0,.45)}
 .v4-hide-scroll::-webkit-scrollbar{display:none}.v4-hide-scroll{scrollbar-width:none}
 @media (prefers-reduced-motion:reduce){.v4-fire,.v4-gold{animation:none}}
+html{scroll-behavior:smooth}
+::selection{background:#ff6a00;color:#fff}
+.v5-shine{position:relative;overflow:hidden}
+.v5-shine::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 48%,transparent 62%);transform:translateX(-120%);transition:transform 1s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.v5-shine:hover::after{transform:translateX(120%)}
+.v5-lift{transition:transform .6s cubic-bezier(.16,1,.3,1),border-color .6s,box-shadow .6s}
+.v5-lift:hover{transform:translateY(-8px);border-color:rgba(255,106,0,.55)!important;box-shadow:0 30px 80px -24px rgba(255,106,0,.45)}
+@keyframes v5dash{to{stroke-dashoffset:-24}}
 `;
 
 const Counter=({to,s=''})=>{const r=useRef(null);const v=useInView(r,{once:true});const [n,setN]=useState(0);
@@ -37,18 +47,23 @@ const Magnetic=({children})=>{const r=useRef(null);const x=useSpring(useMotionVa
 const Reveal=({children,delay=0})=>(
  <motion.div initial={{opacity:0,y:48,filter:'blur(8px)'}} whileInView={{opacity:1,y:0,filter:'blur(0px)'}} viewport={{once:true,margin:'-60px'}} transition={{duration:.95,delay,ease:EASE}}>{children}</motion.div>);
 
-/* per-letter reveal */
+/* per-letter reveal v5: container triggers, NO overflow-hidden clipping */
 const Letters=({text,className='',delay=0,style})=>(
- <span className={className} style={style} aria-label={text}>{text.split('').map((c,i)=>(
-  <span key={i} className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]">
-   <motion.span className="inline-block" initial={{y:'118%',rotate:7}} whileInView={{y:0,rotate:0}} viewport={{once:true,margin:'-40px'}}
-    transition={{delay:delay+i*.035,duration:.85,ease:EASE}}>{c===' '?'\u00A0':c}</motion.span></span>))}</span>);
+ <motion.span className="inline-block" style={{...style,overflow:'visible'}} aria-label={text}
+  initial="hidden" whileInView="show" viewport={{once:true,amount:0.25}}
+  variants={{hidden:{},show:{transition:{staggerChildren:0.028,delayChildren:delay}}}}>
+  {text.split('').map((c,i)=>(
+   <motion.span key={i} aria-hidden className={`inline-block ${className}`}
+    style={{overflow:'visible',paddingRight:'0.015em',willChange:'transform,opacity'}}
+    variants={{hidden:{y:'0.5em',opacity:0,rotate:3},show:{y:0,opacity:1,rotate:0,transition:{duration:.7,ease:EASE}}}}>
+    {c===' '?'\u00A0':c}</motion.span>))}
+ </motion.span>);
 
 const Head=({num,kicker,title})=>(
- <div className="relative mb-12 sm:mb-16">
-  <span aria-hidden className="v4-outline-w absolute -top-12 sm:-top-16 -left-2 font-display font-extrabold leading-none select-none pointer-events-none" style={{fontSize:'clamp(5rem,15vw,11rem)',opacity:.45}}>{num}</span>
+ <div className="relative mb-10 sm:mb-14">
+  <span aria-hidden className="v4-outline-w absolute -top-12 sm:-top-16 -left-2 font-display font-extrabold leading-none select-none pointer-events-none" style={{fontSize:'clamp(3.5rem,10vw,7rem)',opacity:.35}}>{num}</span>
   <Reveal><p className="font-mono text-[10px] tracking-[0.42em] mb-4" style={{color:ORANGE}}>{num} // {kicker}</p></Reveal>
-  <h2 className="font-display font-extrabold tracking-tight leading-[0.95]" style={{fontSize:'clamp(2.3rem,6.5vw,4.8rem)'}}>{title}</h2>
+  <h2 className="font-display font-extrabold" style={{fontSize:'clamp(1.9rem,4.6vw,3.5rem)',lineHeight:1.12,letterSpacing:'-0.01em'}}>{title}</h2>
  </div>);
 
 const CursorGlow=()=>{const x=useSpring(useMotionValue(-400),{stiffness:55,damping:18});const y=useSpring(useMotionValue(-400),{stiffness:55,damping:18});
@@ -87,7 +102,7 @@ const Preloader=({done})=>{const [n,setN]=useState(0);
   <FluidCanvas className="absolute inset-0 w-full h-full"/>
   <div className="relative text-center px-5">
    <p className="font-mono text-[10px] tracking-[0.5em] mb-5" style={{color:ORANGE}}>CREATOR // PORTFOLIO</p>
-   <div className="font-display font-extrabold leading-[0.9] tracking-tight" style={{fontSize:'clamp(2.6rem,10vw,6.5rem)'}}>
+   <div className="font-display font-extrabold" style={{fontSize:'clamp(2.2rem,8vw,4.8rem)',lineHeight:1.1}}>
     <Letters text="IMRAN" delay={.1}/>{' '}<span className="v4-fire"><Letters text="AHMAD" delay={.35}/></span></div>
    <div className="mt-9 mx-auto w-[min(420px,78vw)] h-[3px] rounded-full overflow-hidden" style={{background:'rgba(255,255,255,.14)'}}>
     <div className="h-full rounded-full" style={{width:`${n}%`,background:`linear-gradient(90deg,${ORANGE},${GOLD})`,transition:'width .12s linear'}}/></div>
@@ -272,7 +287,7 @@ const Hero=({onPlay,entered})=>{
   </motion.div>
   <FluidCanvas className="absolute inset-0 w-full h-full pointer-events-none"/>
   <motion.span aria-hidden className="v4-outline absolute whitespace-nowrap font-display font-extrabold select-none pointer-events-none z-[1]"
-    style={{x:l2x,y:l2y,fontSize:'clamp(6rem,20vw,18rem)',opacity:.14,lineHeight:.85,top:'7%',left:'-2%'}}>CREATOR</motion.span>
+    style={{x:l2x,y:l2y,fontSize:'clamp(4.5rem,15vw,12rem)',opacity:.12,lineHeight:1,top:'7%',left:'-2%'}}>CREATOR</motion.span>
   {chip('▶ REELS','TAP · IT PLAYS',PINK,{x:l1x,y:l1y,right:'7%',top:'21%'},'v4float 6s ease-in-out infinite')}
   {chip('AI VIDEO','3D · MOTION · VOICE',ORANGE,{x:l2x,y:l2y,right:'15%',bottom:'24%'},'v4float 7s ease-in-out infinite reverse')}
   {chip('14 PIECES','REAL CLIENT WORK',CYAN,{x:l1x,y:l2y,right:'4%',bottom:'44%'},'v4float 8s ease-in-out infinite')}
@@ -281,8 +296,8 @@ const Hero=({onPlay,entered})=>{
      className="inline-flex items-center gap-3 font-mono text-[9px] sm:text-[10px] tracking-[0.3em] border rounded-full px-4 py-2 mb-7"
      style={{borderColor:'rgba(255,106,0,.55)',color:ORANGE,background:'rgba(0,0,0,.4)',backdropFilter:'blur(8px)'}}>
     <span className="w-2 h-2 rounded-full animate-pulse shrink-0" style={{background:ORANGE}}/> AI VIDEO EDITOR @ VBF STUDIOS · OPEN FOR HIRE</motion.div>
-   <motion.h1 style={{rotateX:rx,rotateY:ry,transformStyle:'preserve-3d',fontSize:'clamp(3rem,10.5vw,8.2rem)'}}
-     className="font-display font-extrabold leading-[0.88] tracking-tight max-w-[11ch]">
+   <motion.h1 style={{rotateX:rx,rotateY:ry,transformStyle:'preserve-3d',lineHeight:1.06,letterSpacing:'-0.01em',fontSize:'clamp(2.5rem,7.2vw,5.6rem)'}}
+     className="font-display font-extrabold">
     <span className="block">{line(['I','BUILD'],.25)}</span>
     <span className="block">{line(['BRANDS'],.6)}</span>
     <span className="block">{line(['THAT','BLOW','UP.'],.85)}</span>
@@ -301,6 +316,9 @@ const Hero=({onPlay,entered})=>{
       className="inline-flex items-center gap-3 font-semibold text-sm px-7 py-4 rounded-full border text-white"
       style={{borderColor:'rgba(255,255,255,.35)',background:'rgba(0,0,0,.35)',backdropFilter:'blur(10px)'}}>
       <span className="w-8 h-8 rounded-full flex items-center justify-center text-white" style={{background:PINK}}><FiPlay size={13}/></span> Watch my work</button></Magnetic>
+    <Magnetic><a href="/Imran_Ahmad_Creator_Resume.pdf" download="Imran-Ahmad-Creator-Resume.pdf"
+      className="v5-shine inline-flex items-center gap-2.5 font-bold text-sm px-7 py-4 rounded-full text-black"
+      style={{background:`linear-gradient(100deg,${GOLD},#ffe9c4)`,boxShadow:'0 20px 55px -14px rgba(246,194,107,.75)'}}><FiDownload/> Download Resume</a></Magnetic>
     <Link to="/" className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.22em]" style={{color:'rgba(255,255,255,.6)'}}><FiArrowLeft/> DEV MODE</Link>
    </motion.div>
   </motion.div>
@@ -320,7 +338,7 @@ const Marquee=({items,big=false,reverse=false})=>(
   <div className="flex whitespace-nowrap" style={{animation:`v4marquee ${big?24:32}s linear infinite ${reverse?'reverse':''}`,width:'max-content'}}>
    {[0,1].map(k=>(<span key={k} className="flex items-center">{items.map((t,i)=>(
      <span key={i} className="flex items-center"><span className={`font-display font-extrabold tracking-tight px-5 sm:px-7 ${i%2?'v4-outline-w':''}`}
-       style={{fontSize:big?'clamp(2rem,5.5vw,4rem)':'clamp(1.3rem,3vw,2.1rem)',color:i%2?'transparent':ORANGE}}>{t}</span>
+       style={{fontSize:big?'clamp(1.5rem,3.8vw,2.7rem)':'clamp(1.1rem,2.4vw,1.7rem)',color:i%2?'transparent':ORANGE}}>{t}</span>
      <span className="w-2.5 h-2.5 rotate-45 shrink-0" style={{background:i%2?PINK:ORANGE}}/></span>))}</span>))}
   </div></div>);
 
@@ -329,7 +347,7 @@ const Stats=()=>(
   {STATS.map((s,i)=>(<Reveal key={s.l} delay={i*.08}><div className="v4-card relative rounded-3xl border p-6 sm:p-7 overflow-hidden h-full"
     style={{borderColor:'rgba(255,255,255,.1)',background:'linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01))'}}>
    <div className="absolute top-0 left-0 right-0 h-[2px]" style={{background:`linear-gradient(90deg,transparent,${[ORANGE,PINK,CYAN,'#b7ff4e'][i]},transparent)`}}/>
-   <div className="font-display font-extrabold leading-none v4-fire" style={{fontSize:'clamp(2.6rem,6vw,4.2rem)'}}><Counter to={s.n} s={s.s}/></div>
+   <div className="font-display font-extrabold leading-none v4-fire" style={{fontSize:'clamp(2.1rem,4.5vw,3.3rem)',lineHeight:1.1}}><Counter to={s.n} s={s.s}/></div>
    <div className="font-mono text-[9px] tracking-[0.22em] mt-3 uppercase" style={{color:'rgba(255,255,255,.55)'}}>{s.l}</div></div></Reveal>))}
  </div></section>);
 
@@ -345,7 +363,7 @@ const Horizontal=({onPlay})=>{
    <div aria-hidden className="absolute rounded-full pointer-events-none" style={{width:680,height:680,top:-260,right:-140,background:'radial-gradient(circle,rgba(255,106,0,.16),transparent 65%)',filter:'blur(44px)'}}/>
    <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8 w-full flex items-end justify-between gap-4 mb-7 sm:mb-10">
     <div><p className="font-mono text-[10px] tracking-[0.42em] mb-3" style={{color:PINK}}>THE FILMSTRIP // 10 REELS</p>
-     <h2 className="font-display font-extrabold tracking-tight leading-[0.95]" style={{fontSize:'clamp(2.1rem,6vw,4.4rem)'}}>
+     <h2 className="font-display font-extrabold" style={{fontSize:'clamp(1.9rem,4.6vw,3.4rem)',lineHeight:1.12}}>
       Keep scrolling.<br/><span className="v4-fire">Tap. It plays.</span></h2></div>
     <span className="font-mono text-[10px] tracking-[0.25em] hidden sm:block shrink-0" style={{color:'rgba(255,255,255,.45)'}}>SCROLL →</span></div>
    <motion.div style={{x}} className="relative flex gap-4 sm:gap-6 px-5 sm:px-8 w-max">
@@ -362,7 +380,7 @@ const Horizontal=({onPlay})=>{
       <span className="absolute inset-x-0 bottom-0 p-4"><span className="block font-mono text-[8px] tracking-[0.28em]" style={{color:w.accent}}>{w.brand.toUpperCase()}</span>
        <span className="block font-display font-bold text-white text-[15px] leading-snug mt-1">{w.title}</span></span>
      </button>))}
-    <div className="shrink-0 flex items-center px-4"><p className="font-display font-extrabold v4-outline-w leading-[0.95]" style={{fontSize:'clamp(2.4rem,6vw,4.5rem)'}}>MORE<br/>BELOW ↓</p></div>
+    <div className="shrink-0 flex items-center px-4"><p className="font-display font-extrabold v4-outline-w leading-[0.95]" style={{fontSize:'clamp(1.9rem,4.5vw,3.4rem)',lineHeight:1.1}}>MORE<br/>BELOW ↓</p></div>
    </motion.div>
    <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8 w-full mt-8 sm:mt-10">
     <div className="h-[3px] rounded-full overflow-hidden" style={{background:'rgba(255,255,255,.12)'}}>
@@ -388,12 +406,12 @@ const Brands=()=>{
    <AnimatePresence mode="wait">{VENTURES.filter(v=>v.id===open).map(v=>(
     <motion.div key={v.id} initial={{opacity:0,y:36,scale:.98,filter:'blur(6px)'}} animate={{opacity:1,y:0,scale:1,filter:'blur(0px)'}} exit={{opacity:0,y:-18,filter:'blur(6px)'}} transition={{duration:.55,ease:EASE}}
      className="relative rounded-[2rem] border p-7 sm:p-12 overflow-hidden" style={{borderColor:`${v.accent}55`,background:`radial-gradient(720px 400px at 85% 0%,${v.accent}24,transparent 60%),rgba(255,255,255,.03)`}}>
-     <span aria-hidden className="v4-outline absolute -right-3 -top-8 font-display font-extrabold select-none pointer-events-none" style={{fontSize:'clamp(5rem,13vw,10rem)',opacity:.3}}>{v.monogram}</span>
+     <span aria-hidden className="v4-outline absolute -right-3 -top-8 font-display font-extrabold select-none pointer-events-none" style={{fontSize:'clamp(3.5rem,9vw,6.5rem)',opacity:.28,lineHeight:1}}>{v.monogram}</span>
      <div className="relative grid md:grid-cols-[auto_1fr] gap-7 sm:gap-9 items-start">
       <motion.img src={v.logo} alt={`${v.name} logo`} initial={{rotate:-6,scale:.85}} animate={{rotate:0,scale:1}} transition={{duration:.7,ease:EASE}}
         className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl object-contain p-3 border" style={{background:'rgba(0,0,0,.5)',borderColor:'rgba(255,255,255,.16)'}}/>
       <div><p className="font-mono text-[9px] tracking-[0.35em]" style={{color:v.accent}}>{v.tag}</p>
-       <h3 className="font-display font-extrabold tracking-tight mt-2" style={{fontSize:'clamp(2.1rem,5.5vw,3.7rem)'}}>{v.name}</h3>
+       <h3 className="font-display font-extrabold mt-2" style={{fontSize:'clamp(1.8rem,4.2vw,3rem)',lineHeight:1.12}}>{v.name}</h3>
        <p className="mt-4 max-w-[640px] leading-relaxed" style={{color:'rgba(255,255,255,.68)'}}>{v.desc}</p>
        <div className="flex flex-wrap gap-2 mt-6">{v.metrics.map(m=>(<span key={m} className="font-mono text-[10px] px-3 py-2 rounded-full border" style={{borderColor:'rgba(255,255,255,.16)',color:'rgba(255,255,255,.75)'}}>{m}</span>))}</div>
        <div className="flex flex-wrap gap-x-7 gap-y-3 mt-7">{v.links.map(l=>(
@@ -419,7 +437,7 @@ const Experience=()=>(
      <Reveal key={j.t} delay={i*.1}><div className="relative pb-12 last:pb-0">
       <span className="absolute -left-8 sm:-left-14 top-2 w-[17px] h-[17px] sm:w-[29px] sm:h-[29px] rounded-full border-4" style={{background:j.c,borderColor:'#05060a',boxShadow:`0 0 28px ${j.c}`}}/>
       <p className="font-mono text-[10px] tracking-[0.32em]" style={{color:j.c}}>{j.d}</p>
-      <h3 className="font-display font-extrabold tracking-tight mt-2" style={{fontSize:'clamp(1.6rem,4vw,2.6rem)'}}>
+      <h3 className="font-display font-extrabold mt-2" style={{fontSize:'clamp(1.35rem,3vw,2.1rem)',lineHeight:1.2}}>
        {j.href?<a href={j.href} target="_blank" rel="noreferrer" className="hover:underline">{j.t} <FiArrowUpRight className="inline" size={22}/></a>:j.t}</h3>
       <p className="mt-3 max-w-[700px] leading-relaxed" style={{color:'rgba(255,255,255,.65)'}}>{j.body}</p>
       <div className="flex flex-wrap gap-2 mt-5">{j.chips.map(c=>(<span key={c} className="font-mono text-[10px] px-3 py-2 rounded-full border" style={{borderColor:'rgba(255,255,255,.16)',color:'rgba(255,255,255,.75)'}}>{c}</span>))}</div>
@@ -461,9 +479,9 @@ const Services=()=>(
   <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
    <Head num="04" kicker="HIRE ME FOR" title={<><Letters text="What I can run"/><br/><span className="v4-fire"><Letters text="for your brand." delay={.3}/></span></>}/>
    <div className="grid md:grid-cols-3 gap-5">{SERVICES.map((s,i)=>(
-    <Reveal key={s.t} delay={i*.1}><div className="v4-card relative h-full rounded-[1.8rem] border p-7 sm:p-8 overflow-hidden"
+    <Reveal key={s.t} delay={i*.1}><div className="v4-card v5-shine relative h-full rounded-[1.8rem] border p-7 sm:p-8 overflow-hidden"
       style={{borderColor:'rgba(255,255,255,.11)',background:'linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.01))'}}>
-     <span aria-hidden className="v4-outline absolute -right-2 -top-6 font-display font-extrabold select-none" style={{fontSize:'6rem',opacity:.35}}>0{i+1}</span>
+     <span aria-hidden className="v4-outline absolute -right-2 -top-6 font-display font-extrabold select-none" style={{fontSize:'4.2rem',opacity:.3,lineHeight:1}}>0{i+1}</span>
      <h3 className="relative font-display font-extrabold text-2xl tracking-tight">{s.t}</h3>
      <p className="relative mt-3 text-sm leading-relaxed" style={{color:'rgba(255,255,255,.62)'}}>{s.d}</p>
      <ul className="relative mt-6 flex flex-col gap-2.5">{s.items.map(it=>(
@@ -471,15 +489,50 @@ const Services=()=>(
     </div></Reveal>))}</div>
   </div></section>);
 
+
+const Process=()=>{const ref=useRef(null);
+ const {scrollYProgress}=useScroll({target:ref,offset:['start 75%','end 45%']});
+ const line=useSpring(scrollYProgress,{stiffness:80,damping:22});
+ const steps=[
+  {n:'01',t:'Hook first',d:'Frame one stops the thumb — concept, storyboard and the exact first-second gag locked before any render.',c:ORANGE},
+  {n:'02',t:'AI production',d:'Characters, scenes and motion generated, then edited frame-synced: voice, captions, music, typography.',c:PINK},
+  {n:'03',t:'Polish & package',d:'Thumbnail, carousel, caption, hashtags — every format the platform rewards, ready to publish.',c:CYAN},
+  {n:'04',t:'Publish & learn',d:'Prime-time posting, replies, and numbers reviewed — what worked becomes the next hook.',c:'#b7ff4e'}];
+ const tools=['Google Flow','Veo','Gemini','CapCut','Canva','ElevenLabs','n8n','React','Tailwind','Framer Motion'];
+ return (<section ref={ref} className="relative py-20 sm:py-28 border-t overflow-hidden" style={{borderColor:'rgba(255,255,255,.08)'}}>
+  <img src={STUDIO_BG} alt="" aria-hidden className="absolute inset-0 w-full h-full object-cover opacity-[0.34] pointer-events-none"/>
+  <div aria-hidden className="absolute inset-0 pointer-events-none" style={{background:'linear-gradient(to bottom,#05060a,rgba(5,6,10,.55) 30%,rgba(5,6,10,.55) 70%,#05060a)'}}/>
+  <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8">
+   <Head num="05" kicker="HOW I WORK" title={<><Letters text="From idea to"/><br/><span className="v4-fire"><Letters text="posted. Fast." delay={.25}/></span></>}/>
+   <div className="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+    <div aria-hidden className="absolute left-0 right-0 top-9 h-[2px] hidden lg:block" style={{background:'rgba(255,255,255,.1)'}}>
+     <motion.div className="h-full origin-left" style={{scaleX:line,background:`linear-gradient(90deg,${ORANGE},${PINK},${CYAN},#b7ff4e)`}}/></div>
+    {steps.map((st,i)=>(<Reveal key={st.n} delay={i*.12}>
+     <div className="v5-lift v5-shine relative h-full rounded-[1.6rem] border p-6 sm:p-7" style={{borderColor:'rgba(255,255,255,.12)',background:'rgba(8,8,14,.72)',backdropFilter:'blur(12px)'}}>
+      <div className="w-[52px] h-[52px] rounded-2xl flex items-center justify-center font-display font-extrabold text-lg relative z-10"
+        style={{background:`${st.c}22`,color:st.c,border:`1px solid ${st.c}66`,boxShadow:`0 12px 36px -10px ${st.c}`}}>{st.n}</div>
+      <h3 className="font-display font-extrabold text-xl mt-5" style={{lineHeight:1.2}}>{st.t}</h3>
+      <p className="mt-2.5 text-sm leading-relaxed" style={{color:'rgba(255,255,255,.64)'}}>{st.d}</p>
+     </div></Reveal>))}
+   </div>
+   <Reveal delay={.15}><div className="mt-10 flex flex-wrap items-center gap-2.5">
+    <span className="font-mono text-[9px] tracking-[0.3em] mr-2" style={{color:ORANGE}}>TOOLBOX //</span>
+    {tools.map((t,i)=>(<motion.span key={t} initial={{opacity:0,y:14}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:i*.05,duration:.5,ease:EASE}}
+      className="font-mono text-[10px] px-3.5 py-2 rounded-full border" style={{borderColor:'rgba(255,255,255,.18)',color:'rgba(255,255,255,.78)',background:'rgba(0,0,0,.45)'}}>{t}</motion.span>))}
+   </div></Reveal>
+  </div></section>);};
+
 const Hire=()=>{const ref=useRef(null);
  const {scrollYProgress}=useScroll({target:ref,offset:['start end','end end']});
  const y=useTransform(scrollYProgress,[0,1],[70,0]);const sc=useTransform(scrollYProgress,[0,1],[.94,1]);
  return (
  <section ref={ref} className="relative py-24 sm:py-36 border-t overflow-hidden text-center" style={{borderColor:'rgba(255,255,255,.08)'}}>
+  <img src={STUDIO_BG} alt="" aria-hidden className="absolute inset-0 w-full h-full object-cover opacity-[0.28] pointer-events-none"/>
+  <div aria-hidden className="absolute inset-0 pointer-events-none" style={{background:'radial-gradient(760px 420px at 50% 42%,transparent,rgba(5,6,10,.88) 78%)'}}/>
   <FluidCanvas className="absolute inset-0 w-full h-full pointer-events-none"/>
   <motion.div style={{y,scale:sc}} className="relative max-w-[980px] mx-auto px-5">
    <Reveal><p className="font-mono text-[10px] tracking-[0.45em]" style={{color:ORANGE}}>READY // WHEN YOU ARE</p>
-   <h2 className="font-display font-extrabold tracking-tight leading-[0.92] mt-6" style={{fontSize:'clamp(2.7rem,8.5vw,6.2rem)'}}>
+   <h2 className="font-display font-extrabold mt-6" style={{fontSize:'clamp(2.1rem,5.8vw,4.4rem)',lineHeight:1.14,letterSpacing:'-0.01em'}}>
     <Letters text="LET'S MAKE YOUR"/><br/><Letters text="BRAND " delay={.35}/><span className="v4-fire v4-3d"><Letters text="IMPOSSIBLE" delay={.55}/></span><br/><Letters text="TO IGNORE." delay={.9}/></h2>
    <p className="mt-7 max-w-[540px] mx-auto leading-relaxed" style={{color:'rgba(255,255,255,.68)'}}>AI video, content creation or social media management — tell me what you're building, and I'll show you the engine that runs it.</p>
    <div className="mt-11 flex flex-wrap justify-center gap-4">
@@ -515,6 +568,7 @@ const CreatorMode=()=>{
   <Experience/>
   <ClientWork onPlay={setOpen}/>
   <Services/>
+  <Process/>
   <Hire/>
   <AnimatePresence>{open&&<WorkLightbox item={open} onClose={()=>setOpen(null)}/>}</AnimatePresence>
  </div>);};
