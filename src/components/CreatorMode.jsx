@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, useInView, useScroll, animate } from 'framer-motion';
-import { FiFacebook, FiInstagram, FiYoutube, FiGlobe, FiMail, FiDownload, FiArrowUpRight, FiArrowLeft, FiCheck } from 'react-icons/fi';
+import { FiFacebook, FiInstagram, FiYoutube, FiGlobe, FiMail, FiDownload, FiArrowUpRight, FiArrowLeft, FiCheck, FiLink } from 'react-icons/fi';
 import { FaPinterestP } from 'react-icons/fa';
 import CLIENT_IMAGES from './clientWorkImages';
 
