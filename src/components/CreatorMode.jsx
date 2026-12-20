@@ -19,8 +19,8 @@ const css=`
 @keyframes v4cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:0}}
 .v4-outline{-webkit-text-stroke:2px rgba(255,106,0,.8);color:transparent}
 .v4-outline-w{-webkit-text-stroke:1.5px rgba(255,255,255,.32);color:transparent}
-.v4-fire{background:linear-gradient(100deg,#7a2e00,#ff6a00 30%,#ffd9a0 50%,#ff6a00 70%,#7a2e00);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:v4shine 3.6s linear infinite}
-.v4-gold{background:linear-gradient(100deg,#8a5a12,#f6c26b 35%,#fff3d6 50%,#f6c26b 65%,#8a5a12);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:v4shine 4s linear infinite}
+.v4-fire{color:#ff7a1a;text-shadow:0 0 34px rgba(255,106,0,.35)}
+.v4-gold{color:#f6c26b;text-shadow:0 0 30px rgba(246,194,107,.3)}
 @keyframes v4shine{to{background-position:-200% 0}}
 .v4-3d{text-shadow:0 1px 0 rgba(255,106,0,.55),0 2px 0 rgba(255,106,0,.45),0 3px 0 rgba(200,80,0,.4),0 4px 0 rgba(160,60,0,.35),0 6px 0 rgba(120,45,0,.3),0 10px 28px rgba(0,0,0,.75)}
 .v4-card{transition:transform .65s cubic-bezier(.16,1,.3,1),box-shadow .65s;transform-style:preserve-3d}
