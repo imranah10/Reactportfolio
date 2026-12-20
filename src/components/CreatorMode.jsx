@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useMotionValue, useSpring, useTransform, useInView, animate } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, useInView, animate } from 'framer-motion';
 import {
   FiInstagram, FiYoutube, FiFacebook, FiGlobe, FiLink, FiMail, FiDownload,
   FiArrowUpRight, FiArrowRight, FiArrowLeft, FiZap, FiCalendar, FiUploadCloud,
@@ -87,7 +87,7 @@ const VENTURES = [
 const STATS = [
   { n: 3, suffix: '', label: 'brands built & running' },
   { n: 57, suffix: '', label: 'AI tools shipped' },
-  { n: 60, suffix: '+', label: 'AI videos produced' },
+  { n: 14, suffix: '', label: 'client pieces shipped' },
   { n: 90, suffix: '', label: 'days of hands-free content' },
 ];
 
@@ -532,81 +532,8 @@ const OperatorStrip = () => (
   </section>
 );
 
-const BRAND_TAG = {
-  toolverse: { label: 'ToolVerse', color: '#b7ff4e' },
-  aurelian: { label: 'Aurelian Canvas', color: '#f6c26b' },
-  pipsio: { label: 'Pipsio Kids', color: '#4cd7f6' },
-};
-
-const SHOWCASE = [
-  { brand: 'toolverse', src: '/creator/work/tv-photo3d.jpg', title: 'Photo → 3D with depth & parallax · Image Studio', kind: 'IG 4:5' },
-  { brand: 'aurelian', src: '/creator/work/ac-royal.jpg', title: 'Royal Luxe — 16K gallery drop', kind: 'IG · Pinterest' },
-  { brand: 'pipsio', src: '/creator/work/pk-stars.jpg', title: 'Who Stole the Stars? — original story', kind: 'YouTube' },
-  { brand: 'toolverse', src: '/creator/work/tv-flipbook.jpg', title: 'PDF → 3D interactive flipbook · PDF Studio', kind: 'IG 4:5' },
-  { brand: 'pipsio', src: '/creator/work/pk-bus.jpg', title: 'Wheels on the Bus — 3D sing-along', kind: 'YouTube' },
-  { brand: 'toolverse', src: '/creator/work/tv-architect.jpg', title: 'Sketch → interior render · AI Pro Studio', kind: 'IG 4:5' },
-  { brand: 'aurelian', src: '/creator/work/ac-gallery.jpg', title: 'Museum-grade gallery identity', kind: 'Brand film' },
-  { brand: 'toolverse', src: '/creator/work/tv-npmxray.jpg', title: 'X-ray your npm dependencies · Developer Studio', kind: 'IG 4:5' },
-  { brand: 'pipsio', src: '/creator/work/pk-colors.jpg', title: "Let's Learn Colors — nursery episode", kind: 'YouTube' },
-  { brand: 'toolverse', src: '/creator/work/tv-shadow.jpg', title: 'Browser fingerprint audit · Shield Studio', kind: 'IG 4:5' },
-];
-
-const ShowcaseSection = () => (
-  <section id="work" className="relative py-20 sm:py-28 border-t border-line">
-    <div className="max-w-[1200px] mx-auto px-5 md:px-8">
-      <SectionHead num="04" kicker="THE OUTPUT" title={<>Real posts,<br /><span className="grad-text-gold">shipped by the engine</span></>} />
-      <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.7, ease: EASE }}
-        className="max-w-[680px] text-mute text-[15px] leading-relaxed mb-10"
-      >
-        No stock mockups — every visual below was generated, branded and published by my content engine:
-        ToolVerse tool drops, Aurelian Canvas gallery pieces and Pipsio Kids episodes.
-      </motion.p>
-      <div className="columns-2 lg:columns-3 gap-4 [&>*]:mb-4">
-        {SHOWCASE.map((w, i) => {
-          const b = BRAND_TAG[w.brand];
-          return (
-            <motion.figure
-              key={w.src}
-              initial={{ opacity: 0, y: 26 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ delay: (i % 3) * 0.08, duration: 0.7, ease: EASE }}
-              className="group relative break-inside-avoid overflow-hidden rounded-2xl border border-line bg-panel"
-            >
-              <img
-                src={w.src}
-                alt={`${b.label} — ${w.title}`}
-                loading="lazy"
-                className="w-full h-auto transition-transform duration-700 group-hover:scale-[1.04]"
-              />
-              <figcaption className="absolute inset-x-0 bottom-0 p-3.5 pt-8 bg-gradient-to-t from-black/85 via-black/45 to-transparent">
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: b.color }} />
-                  <span className="font-mono text-[9px] tracking-[0.22em]" style={{ color: b.color }}>{b.label.toUpperCase()} · {w.kind}</span>
-                </div>
-                <div className="font-display font-bold text-[13px] leading-snug text-white/95">{w.title}</div>
-              </figcaption>
-            </motion.figure>
-          );
-        })}
-      </div>
-    </div>
-  </section>
-);
 
 
-const CLIENT_WORK = [
-  { brand:'Event Hub', handle:'@eventt_huubbb', href:'https://www.instagram.com/eventt_huubbb/', role:'AI promo reels · thumbnails', items:[['eventhub-snowglobe.jpg','Snow Globe — Christmas Carnival'],['eventhub-cardinal.jpg','Cardinal Carnival promo'],['eventhub-pinkcat.jpg','Pink Cat teaser'],['eventhub-song.jpg','Song lip-sync reel'],['eventhub-thumb1.jpg','Carnival thumbnail'],['eventhub-thumb2.jpg','Carnival thumbnail 2']] },
-  { brand:'FinkiBaat', handle:'@finkibaat_', href:'https://www.instagram.com/finkibaat_/', role:'Hindi finance reels · captions · rule cards', items:[['finkibaat-reel.jpg','Hindi finance reel']] },
-  { brand:'FinMind', handle:'@finmindsmeipo', href:'https://www.instagram.com/finmindsmeipo/', role:'Reels · thumbnails', items:[['finmind-reel.jpg','FinMind reel'],['finmind-thumb.jpg','Growth Retreat thumbnail']] },
-  { brand:'Robus India', handle:'@robusindia', href:'https://www.instagram.com/robusindia', role:'AI video editing', items:[['robus-reel.jpg','Robus India reel']] },
-  { brand:'Trail-A-Thon', handle:'@trailathon', href:'https://www.instagram.com/trailathon', role:'Reels · carousel design', items:[['trail-reel.jpg','Trail-A-Thon reel'],['trail-reel2.jpg','Trail-A-Thon reel 2'],['trail-c1.jpg','Carousel V15 — 1'],['trail-c2.jpg','Carousel V15 — 2'],['trail-c3.jpg','Carousel V15 — 3'],['trail-c4.jpg','Carousel V15 — 4'],['trail-c5.jpg','Carousel V15 — 5'],['trail-c6.jpg','Carousel V15 — 6']] },
-  { brand:'ChatSpark', handle:'Assignment reel', href:'https://www.instagram.com/', role:'AI video assignment', items:[['chatspark-reel.jpg','ChatSpark assignment reel']] },
-];
 
 const VenturesTabs = () => {
   const [open, setOpen] = useState('toolverse');
@@ -648,32 +575,123 @@ const ExperienceSection = () => (
   </section>
 );
 
-const ClientWorkSection = () => (
-  <section id="client-work" className="relative py-20 sm:py-28 border-t border-line">
-    <div className="max-w-[1200px] mx-auto px-5 md:px-8">
-      <SectionHead num="03" kicker="CLIENT WORK" title={<>Work that shipped<br /><span className="grad-text-gold">for client brands</span></>} />
-      <div className="flex flex-col gap-14">
-        {CLIENT_WORK.map((c) => (
-          <div key={c.brand}>
-            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-5">
-              <h3 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">{c.brand}</h3>
-              <a href={c.href} target="_blank" rel="noreferrer" className="font-mono text-[11px] text-[#f6c26b] hover:underline">{c.handle}</a>
-              <span className="font-mono text-[10px] tracking-[0.18em] text-faint uppercase">{c.role}</span>
+/* ═══ CLIENT WORK v2 — playable reels, carousels, thumbnails ═══ */
+const WORK = [
+  { id:'eventhub-snowglobe', brand:'Event Hub', type:'Reel', title:'Snow Globe — Merryland Christmas Carnival', img:'eventhub-snowglobe.jpg', video:'eventhub-snowglobe', href:'https://www.instagram.com/eventt_huubbb/', accent:'#ff4ecd' },
+  { id:'eventhub-cardinal', brand:'Event Hub', type:'Reel', title:'Cardinal Carnival — promo reel', img:'eventhub-cardinal.jpg', video:'eventhub-cardinal', href:'https://www.instagram.com/eventt_huubbb/', accent:'#ff4ecd' },
+  { id:'eventhub-pinkcat', brand:'Event Hub', type:'Reel', title:'Pink Cat — teaser reel', img:'eventhub-pinkcat.jpg', video:'eventhub-pinkcat', href:'https://www.instagram.com/eventt_huubbb/', accent:'#ff4ecd' },
+  { id:'eventhub-song', brand:'Event Hub', type:'Reel', title:'Song lip-sync — carnival reel', img:'eventhub-song.jpg', video:'eventhub-song', href:'https://www.instagram.com/eventt_huubbb/', accent:'#ff4ecd' },
+  { id:'eventhub-thumb1', brand:'Event Hub', type:'Thumbnail', title:'Merryland Carnival — thumbnail design', img:'eventhub-thumb1.jpg', href:'https://www.instagram.com/eventt_huubbb/', accent:'#ff4ecd' },
+  { id:'eventhub-thumb2', brand:'Event Hub', type:'Thumbnail', title:'Merryland Carnival — thumbnail design 2', img:'eventhub-thumb2.jpg', href:'https://www.instagram.com/eventt_huubbb/', accent:'#ff4ecd' },
+  { id:'finkibaat-reel', brand:'FinkiBaat', type:'Reel', title:'Hindi finance reel — captions + rule cards', img:'finkibaat-reel.jpg', video:'finkibaat-reel', href:'https://www.instagram.com/finkibaat_/', accent:'#4cd7f6' },
+  { id:'finmind-reel', brand:'FinMind', type:'Reel', title:'FinMind SME IPO — reel', img:'finmind-reel.jpg', video:'finmind-reel', href:'https://www.instagram.com/finmindsmeipo/', accent:'#b7ff4e' },
+  { id:'finmind-thumb', brand:'FinMind', type:'Thumbnail', title:'Growth Retreat — thumbnail design', img:'finmind-thumb.jpg', href:'https://www.instagram.com/finmindsmeipo/', accent:'#b7ff4e' },
+  { id:'robus-reel', brand:'Robus India', type:'Reel', title:'Robus India — AI edited reel', img:'robus-reel.jpg', video:'robus-reel', href:'https://www.instagram.com/robusindia', accent:'#f6c26b' },
+  { id:'trail-reel', brand:'Trail-A-Thon', type:'Reel', title:'Trail-A-Thon 2027 — launch reel', img:'trail-reel.jpg', video:'trail-reel', href:'https://www.instagram.com/trailathon', accent:'#ff8a4e' },
+  { id:'trail-reel2', brand:'Trail-A-Thon', type:'Reel', title:'Trail-A-Thon 2027 — updated reel', img:'trail-reel2.jpg', video:'trail-reel2', href:'https://www.instagram.com/trailathon', accent:'#ff8a4e' },
+  { id:'trail-carousel', brand:'Trail-A-Thon', type:'Carousel', title:'Trail-A-Thon — 6-slide carousel (V15 Final)', img:'trail-c1.jpg', slides:['trail-c1.jpg','trail-c2.jpg','trail-c3.jpg','trail-c4.jpg','trail-c5.jpg','trail-c6.jpg'], href:'https://www.instagram.com/trailathon', accent:'#ff8a4e' },
+  { id:'chatspark-reel', brand:'ChatSpark', type:'Reel', title:'ChatSpark — AI video editor assignment reel', img:'chatspark-reel.jpg', video:'chatspark-reel', href:'https://www.instagram.com/', accent:'#a78bfa' },
+];
+const WORK_BRANDS = ['All Work','Event Hub','FinkiBaat','FinMind','Robus India','Trail-A-Thon','ChatSpark'];
+const WORK_TYPES = ['All','Reel','Carousel','Thumbnail'];
+const TYPE_STYLE = { Reel:['▶ REEL','#ff4ecd'], Carousel:['▦ CAROUSEL','#4cd7f6'], Thumbnail:['◈ THUMBNAIL','#f6c26b'] };
+
+const WorkLightbox = ({ item, onClose }) => {
+  const [src, setSrc] = useState(null);
+  const [slide, setSlide] = useState(0);
+  useEffect(() => {
+    let live = true;
+    if (item?.video) {
+      import(`./videos/${item.video}.js`).then((m) => { if (live) setSrc(m.default); }).catch(() => {});
+    }
+    const esc = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', esc);
+    document.body.style.overflow = 'hidden';
+    return () => { live = false; window.removeEventListener('keydown', esc); document.body.style.overflow = ''; };
+  }, [item, onClose]);
+  if (!item) return null;
+  return (
+    <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} className="fixed inset-0 z-[90] bg-black/92 backdrop-blur-xl flex items-center justify-center p-4" onClick={onClose}>
+      <motion.div initial={{scale:0.92,y:24}} animate={{scale:1,y:0}} exit={{scale:0.95,y:12}} transition={{duration:0.45,ease:EASE}}
+        className="relative w-full max-w-[420px]" onClick={(e)=>e.stopPropagation()}>
+        <div className="absolute -inset-4 rounded-[2rem] blur-3xl opacity-30 pointer-events-none" style={{background:item.accent}} />
+        <div className="relative rounded-[1.6rem] overflow-hidden border border-white/15 bg-black shadow-2xl">
+          {item.video ? (
+            src ? <video src={src} poster={CLIENT_IMAGES[item.img]} controls autoPlay playsInline className="w-full aspect-[9/16] object-cover bg-black" />
+            : <div className="relative"><img src={CLIENT_IMAGES[item.img]} alt={item.title} className="w-full aspect-[9/16] object-cover opacity-70" />
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-white"><span className="w-14 h-14 rounded-full border-2 border-white/30 border-t-white animate-spin" /><span className="font-mono text-[10px] tracking-[0.3em]">LOADING REEL…</span></div></div>
+          ) : item.slides ? (
+            <div className="relative">
+              <img src={CLIENT_IMAGES[item.slides[slide]]} alt={`${item.title} slide ${slide+1}`} className="w-full aspect-[4/5] object-cover" />
+              <button aria-label="Previous slide" onClick={()=>setSlide((slide-1+item.slides.length)%item.slides.length)} className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 backdrop-blur text-white text-lg hover:bg-black/85">‹</button>
+              <button aria-label="Next slide" onClick={()=>setSlide((slide+1)%item.slides.length)} className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 backdrop-blur text-white text-lg hover:bg-black/85">›</button>
+              <div className="absolute bottom-3 inset-x-0 flex justify-center gap-1.5">{item.slides.map((s,i)=>(<span key={s} className={`h-1.5 rounded-full transition-all ${i===slide?'w-6 bg-white':'w-1.5 bg-white/40'}`} />))}</div>
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-              {c.items.map(([file,title]) => (
-                <motion.figure key={file} initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:'-40px'}} transition={{duration:0.6,ease:EASE}} className="group relative overflow-hidden rounded-2xl border border-line bg-panel">
-                  <img src={CLIENT_IMAGES[file]} alt={`${c.brand} — ${title}`} loading="lazy" className="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
-                  <figcaption className="absolute inset-x-0 bottom-0 p-3 pt-8 bg-gradient-to-t from-black/85 to-transparent font-display font-bold text-[12px] text-white/95">{title}</figcaption>
-                </motion.figure>
-              ))}
-            </div>
+          ) : <img src={CLIENT_IMAGES[item.img]} alt={item.title} className="w-full aspect-[4/5] object-cover" />}
+        </div>
+        <div className="relative mt-4 flex items-start justify-between gap-3">
+          <div>
+            <p className="font-mono text-[9px] tracking-[0.3em]" style={{color:item.accent}}>{item.brand.toUpperCase()} · {item.type.toUpperCase()}{item.slides?` · ${slide+1}/${item.slides.length}`:''}</p>
+            <h4 className="font-display font-bold text-white text-lg leading-snug mt-1">{item.title}</h4>
           </div>
-        ))}
+          <a href={item.href} target="_blank" rel="noreferrer" className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[10px] tracking-widest text-white/80 border border-white/25 rounded-lg px-3 py-2 hover:bg-white/10"><FiInstagram size={12}/> VIEW</a>
+        </div>
+        <button aria-label="Close" onClick={onClose} className="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-white text-black font-bold shadow-xl hover:rotate-90 transition-transform duration-300">✕</button>
+      </motion.div>
+    </motion.div>
+  );
+};
+
+const ClientWorkSection = () => {
+  const [brand, setBrand] = useState('All Work');
+  const [type, setType] = useState('All');
+  const [open, setOpen] = useState(null);
+  const shown = WORK.filter((w)=>(brand==='All Work'||w.brand===brand)&&(type==='All'||w.type===type));
+  return (
+    <section id="client-work" className="relative py-20 sm:py-28 border-t border-line overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div className="absolute top-0 left-[15%] w-[480px] h-[480px] rounded-full bg-[#ff4ecd]/[0.06] blur-[130px] animate-aurora-a" />
+        <div className="absolute bottom-0 right-[10%] w-[480px] h-[480px] rounded-full bg-[#f6c26b]/[0.06] blur-[130px] animate-aurora-b" />
       </div>
-    </div>
-  </section>
-);
+      <div className="max-w-[1200px] mx-auto px-5 md:px-8 relative">
+        <SectionHead num="03" kicker="CLIENT WORK · PRESS PLAY" title={<>Real work. Real brands.<br /><span className="grad-text-gold">Press play &amp; watch.</span></>} />
+        <p className="max-w-[680px] text-mute text-[15px] leading-relaxed mb-8 -mt-4">Every reel below plays right here — no redirects, no mockups. Filter by brand or by format: <span className="text-ink font-medium">Reels, Carousels &amp; Thumbnails</span> I shipped for client brands at VBF Studios.</p>
+        <div className="flex flex-wrap gap-2.5 mb-3" role="tablist" aria-label="Filter by brand">
+          {WORK_BRANDS.map((b)=>(
+            <button key={b} onClick={()=>setBrand(b)} className={`font-mono text-[10px] tracking-[0.16em] px-4 py-2.5 rounded-full border transition-all duration-300 ${brand===b?'bg-[#f6c26b] text-bg font-bold border-[#f6c26b] shadow-[0_0_24px_rgba(246,194,107,0.35)]':'text-mute border-line hover:text-ink hover:border-line-strong'}`}>{b.toUpperCase()}</button>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-2.5 mb-10" role="tablist" aria-label="Filter by type">
+          {WORK_TYPES.map((t)=>(
+            <button key={t} onClick={()=>setType(t)} className={`font-mono text-[10px] tracking-[0.16em] px-4 py-2 rounded-full border transition-all duration-300 ${type===t?'bg-white text-black font-bold border-white':'text-faint border-line/70 hover:text-ink'}`}>{t==='All'?'ALL FORMATS':`${TYPE_STYLE[t][0]}S`}</button>
+          ))}
+          <span className="font-mono text-[10px] tracking-[0.2em] text-faint self-center ml-1">{shown.length} PIECES</span>
+        </div>
+        <motion.div layout className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+          <AnimatePresence mode="popLayout">
+          {shown.map((w)=>(
+            <motion.button layout key={w.id} initial={{opacity:0,scale:0.94}} animate={{opacity:1,scale:1}} exit={{opacity:0,scale:0.94}} transition={{duration:0.45,ease:EASE}}
+              onClick={()=>setOpen(w)} className="group relative text-left overflow-hidden rounded-[1.4rem] border border-line bg-panel focus:outline-none focus:ring-2 focus:ring-[#f6c26b]" aria-label={`Open ${w.title}`}>
+              <img src={CLIENT_IMAGES[w.img]} alt={`${w.brand} — ${w.title}`} loading="lazy" className="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-[1.07]" />
+              <span className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/10 to-black/25 opacity-90 group-hover:opacity-100 transition-opacity" />
+              <span className="absolute top-3 left-3 font-mono text-[8.5px] font-bold tracking-[0.2em] px-2.5 py-1.5 rounded-full text-black" style={{background:TYPE_STYLE[w.type][1]}}>{TYPE_STYLE[w.type][0]}</span>
+              {w.video && <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-white/12 backdrop-blur-md border border-white/35 flex items-center justify-center text-white text-xl transition-all duration-500 group-hover:scale-110 group-hover:bg-[#f6c26b] group-hover:text-black group-hover:shadow-[0_0_40px_rgba(246,194,107,0.55)]">▶</span>}
+              {w.slides && <span className="absolute top-3 right-3 font-mono text-[9px] px-2 py-1 rounded-md bg-black/60 backdrop-blur text-white/90">1/{w.slides.length}</span>}
+              <span className="absolute inset-x-0 bottom-0 p-4">
+                <span className="block font-mono text-[8.5px] tracking-[0.26em] mb-1" style={{color:w.accent}}>{w.brand.toUpperCase()}</span>
+                <span className="block font-display font-bold text-[13.5px] leading-snug text-white">{w.title}</span>
+                <span className="block font-mono text-[9px] tracking-[0.18em] text-white/55 mt-1.5">{w.video?'TAP TO PLAY':w.slides?'TAP TO SWIPE':'TAP TO VIEW'}</span>
+              </span>
+            </motion.button>
+          ))}
+          </AnimatePresence>
+        </motion.div>
+        {shown.length===0 && <p className="text-mute text-sm py-10 text-center">No pieces in this combination yet — try another filter.</p>}
+      </div>
+      <AnimatePresence>{open && <WorkLightbox item={open} onClose={()=>setOpen(null)} />}</AnimatePresence>
+    </section>
+  );
+};
 
 const MachineSection = () => (
   <section id="machine" className="relative py-20 sm:py-28 border-t border-line">
@@ -865,7 +883,6 @@ const CreatorMode = () => (
 
     <ExperienceSection />
     <ClientWorkSection />
-    <ShowcaseSection />
     <MachineSection />
     <ServicesSection />
     <HireSection />
