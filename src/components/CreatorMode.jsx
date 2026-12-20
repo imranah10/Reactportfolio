@@ -359,18 +359,18 @@ const Horizontal=({onPlay})=>{
  const bar=useSpring(scrollYProgress,{stiffness:90,damping:22});
  const reels=WORK.filter(w=>w.video);
  return (<section ref={ref} className="relative" style={{height:'340vh'}}>
-  <div className="sticky top-0 h-[100svh] overflow-hidden flex flex-col justify-center">
+  <div className="sticky top-0 min-h-[100svh] overflow-x-clip overflow-y-visible flex flex-col justify-center py-16 sm:py-20">
    <div aria-hidden className="absolute rounded-full pointer-events-none" style={{width:680,height:680,top:-260,right:-140,background:'radial-gradient(circle,rgba(255,106,0,.16),transparent 65%)',filter:'blur(44px)'}}/>
-   <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8 w-full flex items-end justify-between gap-4 mb-7 sm:mb-10">
+   <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8 w-full flex items-end justify-between gap-4 mb-5 sm:mb-7 pt-4">
     <div><p className="font-mono text-[10px] tracking-[0.42em] mb-3" style={{color:PINK}}>THE FILMSTRIP // 10 REELS</p>
-     <h2 className="font-display font-extrabold" style={{fontSize:'clamp(1.9rem,4.6vw,3.4rem)',lineHeight:1.12}}>
+     <h2 className="font-display font-extrabold" style={{fontSize:'clamp(1.55rem,3.6vw,2.6rem)',lineHeight:1.18,paddingTop:'0.12em',overflow:'visible'}}>
       Keep scrolling.<br/><span className="v4-fire">Tap. It plays.</span></h2></div>
     <span className="font-mono text-[10px] tracking-[0.25em] hidden sm:block shrink-0" style={{color:'rgba(255,255,255,.45)'}}>SCROLL →</span></div>
    <motion.div style={{x}} className="relative flex gap-4 sm:gap-6 px-5 sm:px-8 w-max">
     {reels.map((w,i)=>(
      <button key={w.id} onClick={()=>onPlay(w)} aria-label={`Play ${w.title}`}
       className="v4-card group relative shrink-0 text-left rounded-[1.6rem] overflow-hidden border"
-      style={{width:'clamp(200px,62vw,290px)',borderColor:'rgba(255,255,255,.15)',transform:`rotate(${i%2?1.1:-1.1}deg)`}}>
+      style={{width:'clamp(165px,min(58vw,34vh),250px)',borderColor:'rgba(255,255,255,.15)',transform:`rotate(${i%2?1.1:-1.1}deg)`}}>
       <img src={CLIENT_IMAGES[w.img]} alt={w.title} loading="lazy" className="w-full aspect-[9/16] object-cover transition-transform duration-700 group-hover:scale-110"/>
       <span className="absolute inset-0" style={{background:'linear-gradient(to top,rgba(0,0,0,.92),transparent 55%)'}}/>
       <span className="absolute top-3 left-3 font-mono text-[8px] font-bold tracking-[0.2em] px-2.5 py-1.5 rounded-full text-black" style={{background:w.accent}}>▶ REEL</span>
@@ -382,7 +382,7 @@ const Horizontal=({onPlay})=>{
      </button>))}
     <div className="shrink-0 flex items-center px-4"><p className="font-display font-extrabold v4-outline-w leading-[0.95]" style={{fontSize:'clamp(1.9rem,4.5vw,3.4rem)',lineHeight:1.1}}>MORE<br/>BELOW ↓</p></div>
    </motion.div>
-   <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8 w-full mt-8 sm:mt-10">
+   <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8 w-full mt-6 sm:mt-8">
     <div className="h-[3px] rounded-full overflow-hidden" style={{background:'rgba(255,255,255,.12)'}}>
      <motion.div className="h-full origin-left rounded-full" style={{scaleX:bar,background:`linear-gradient(90deg,${ORANGE},${PINK})`}}/></div></div>
   </div></section>);};
