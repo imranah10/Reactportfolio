@@ -7,6 +7,7 @@ import {
   FiShield, FiTrendingUp, FiPenTool, FiVideo, FiCheck,
 } from 'react-icons/fi';
 import { FaPinterestP } from 'react-icons/fa';
+import CLIENT_IMAGES from './clientWorkImages';
 
 /* ════════════════════════════════════════════════════════════════
    DATA — real ventures, real numbers, real links
@@ -77,7 +78,7 @@ const VENTURES = [
     },
     links: [
       { icon: FiYoutube, label: '@pipsiokidsofficial', href: 'https://www.youtube.com/@pipsiokidsofficial' },
-      { icon: FiInstagram, label: '@carolina1___', href: 'https://www.instagram.com/carolina1___' },
+      { icon: FiInstagram, label: '@pipsiokids', href: 'https://www.instagram.com/pipsiokids/' },
       { icon: FiFacebook, label: 'Facebook Page', href: 'https://www.facebook.com/profile.php?id=61596286498251' },
     ],
   },
@@ -553,7 +554,7 @@ const SHOWCASE = [
 const ShowcaseSection = () => (
   <section id="work" className="relative py-20 sm:py-28 border-t border-line">
     <div className="max-w-[1200px] mx-auto px-5 md:px-8">
-      <SectionHead num="02" kicker="THE OUTPUT" title={<>Real posts,<br /><span className="grad-text-gold">shipped by the engine</span></>} />
+      <SectionHead num="04" kicker="THE OUTPUT" title={<>Real posts,<br /><span className="grad-text-gold">shipped by the engine</span></>} />
       <motion.p
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -597,10 +598,87 @@ const ShowcaseSection = () => (
   </section>
 );
 
+
+const CLIENT_WORK = [
+  { brand:'Event Hub', handle:'@eventt_huubbb', href:'https://www.instagram.com/eventt_huubbb/', role:'AI promo reels · thumbnails', items:[['eventhub-snowglobe.jpg','Snow Globe — Christmas Carnival'],['eventhub-cardinal.jpg','Cardinal Carnival promo'],['eventhub-pinkcat.jpg','Pink Cat teaser'],['eventhub-song.jpg','Song lip-sync reel'],['eventhub-thumb1.jpg','Carnival thumbnail'],['eventhub-thumb2.jpg','Carnival thumbnail 2']] },
+  { brand:'FinkiBaat', handle:'@finkibaat_', href:'https://www.instagram.com/finkibaat_/', role:'Hindi finance reels · captions · rule cards', items:[['finkibaat-reel.jpg','Hindi finance reel']] },
+  { brand:'FinMind', handle:'@finmindsmeipo', href:'https://www.instagram.com/finmindsmeipo/', role:'Reels · thumbnails', items:[['finmind-reel.jpg','FinMind reel'],['finmind-thumb.jpg','Growth Retreat thumbnail']] },
+  { brand:'Robus India', handle:'@robusindia', href:'https://www.instagram.com/robusindia', role:'AI video editing', items:[['robus-reel.jpg','Robus India reel']] },
+  { brand:'Trail-A-Thon', handle:'@trailathon', href:'https://www.instagram.com/trailathon', role:'Reels · carousel design', items:[['trail-reel.jpg','Trail-A-Thon reel'],['trail-reel2.jpg','Trail-A-Thon reel 2'],['trail-c1.jpg','Carousel V15 — 1'],['trail-c2.jpg','Carousel V15 — 2'],['trail-c3.jpg','Carousel V15 — 3'],['trail-c4.jpg','Carousel V15 — 4'],['trail-c5.jpg','Carousel V15 — 5'],['trail-c6.jpg','Carousel V15 — 6']] },
+  { brand:'ChatSpark', handle:'Assignment reel', href:'https://www.instagram.com/', role:'AI video assignment', items:[['chatspark-reel.jpg','ChatSpark assignment reel']] },
+];
+
+const VenturesTabs = () => {
+  const [open, setOpen] = useState('toolverse');
+  return (
+    <div>
+      <div className="flex flex-wrap gap-3 mb-6" role="tablist" aria-label="Three brands">
+        {VENTURES.map((v) => (
+          <button key={v.id} role="tab" aria-selected={open===v.id} onClick={() => setOpen(open===v.id ? null : v.id)}
+            className={`font-mono text-[11px] tracking-[0.18em] px-5 py-3 rounded-xl border transition-all ${open===v.id ? 'text-bg font-bold' : 'text-mute border-line hover:text-ink'}`}
+            style={open===v.id ? { background: v.accent, borderColor: v.accent } : {}}>
+            {v.name.toUpperCase()} {open===v.id ? '−' : '+'}
+          </button>
+        ))}
+      </div>
+      {VENTURES.filter((v) => v.id===open).map((v,i) => (
+        <motion.div key={v.id} initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:0.5,ease:EASE}} className="max-w-[760px]">
+          <VentureCard v={v} i={i} />
+        </motion.div>
+      ))}
+      {!open && <p className="text-mute text-sm">Tap a brand tab to open it.</p>}
+    </div>
+  );
+};
+
+const ExperienceSection = () => (
+  <section id="experience" className="relative py-20 sm:py-28 border-t border-line">
+    <div className="max-w-[1200px] mx-auto px-5 md:px-8">
+      <SectionHead num="02" kicker="EXPERIENCE" title={<>Currently editing<br /><span className="grad-text-gold">for real clients</span></>} />
+      <div className="panel rounded-3xl p-7 sm:p-10 relative overflow-hidden">
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#f6c26b]/60 to-transparent" />
+        <p className="font-mono text-[10px] tracking-[0.3em] text-[#f6c26b] mb-3">9 DEC 2026 — PRESENT</p>
+        <h3 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight">AI Video Editor · <a className="grad-text-gold hover:underline" href="https://vbfstudios.com/" target="_blank" rel="noreferrer">VBF Studios</a></h3>
+        <p className="text-mute text-[15px] leading-relaxed mt-4 max-w-[720px]">Creating AI reels, promo videos, thumbnails, carousels and social content for client brands — from concept and storyboard to final render, captions and publish-ready files.</p>
+        <div className="flex flex-wrap gap-2 mt-6">
+          {['Event Hub','FinkiBaat','FinMind','Robus India','Trail-A-Thon'].map((b)=>(<span key={b} className="font-mono text-[10px] px-3 py-2 rounded-lg border border-line bg-panel text-mute">{b}</span>))}
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+const ClientWorkSection = () => (
+  <section id="client-work" className="relative py-20 sm:py-28 border-t border-line">
+    <div className="max-w-[1200px] mx-auto px-5 md:px-8">
+      <SectionHead num="03" kicker="CLIENT WORK" title={<>Work that shipped<br /><span className="grad-text-gold">for client brands</span></>} />
+      <div className="flex flex-col gap-14">
+        {CLIENT_WORK.map((c) => (
+          <div key={c.brand}>
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-5">
+              <h3 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">{c.brand}</h3>
+              <a href={c.href} target="_blank" rel="noreferrer" className="font-mono text-[11px] text-[#f6c26b] hover:underline">{c.handle}</a>
+              <span className="font-mono text-[10px] tracking-[0.18em] text-faint uppercase">{c.role}</span>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              {c.items.map(([file,title]) => (
+                <motion.figure key={file} initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:'-40px'}} transition={{duration:0.6,ease:EASE}} className="group relative overflow-hidden rounded-2xl border border-line bg-panel">
+                  <img src={CLIENT_IMAGES[file]} alt={`${c.brand} — ${title}`} loading="lazy" className="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
+                  <figcaption className="absolute inset-x-0 bottom-0 p-3 pt-8 bg-gradient-to-t from-black/85 to-transparent font-display font-bold text-[12px] text-white/95">{title}</figcaption>
+                </motion.figure>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
 const MachineSection = () => (
   <section id="machine" className="relative py-20 sm:py-28 border-t border-line">
     <div className="max-w-[1200px] mx-auto px-5 md:px-8">
-      <SectionHead num="03" kicker="WHY I'M DIFFERENT" title={<>I don't post content.<br /><span className="grad-text-gold">I build engines</span> that post it.</>} />
+      <SectionHead num="05" kicker="WHY I'M DIFFERENT" title={<>I don't post content.<br /><span className="grad-text-gold">I build engines</span> that post it.</>} />
 
       <motion.p
         initial={{ opacity: 0, y: 20 }}
@@ -659,7 +737,7 @@ const MachineSection = () => (
 const ServicesSection = () => (
   <section id="services" className="relative py-20 sm:py-28 border-t border-line">
     <div className="max-w-[1200px] mx-auto px-5 md:px-8">
-      <SectionHead num="04" kicker="HIRE ME FOR" title={<>What I can run<br /><span className="grad-text-gold">for your brand</span></>} />
+      <SectionHead num="06" kicker="HIRE ME FOR" title={<>What I can run<br /><span className="grad-text-gold">for your brand</span></>} />
 
       <div className="grid md:grid-cols-3 gap-5">
         {SERVICES.map((s, i) => (
@@ -781,14 +859,12 @@ const CreatorMode = () => (
     <section id="ventures" className="relative py-20 sm:py-28">
       <div className="max-w-[1200px] mx-auto px-5 md:px-8">
         <SectionHead num="01" kicker="PROOF OF WORK" title={<>Three brands,<br /><span className="grad-text-gold">built from zero</span></>} />
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {VENTURES.map((v, i) => (
-            <VentureCard key={v.id} v={v} i={i} />
-          ))}
-        </div>
+        <VenturesTabs />
       </div>
     </section>
 
+    <ExperienceSection />
+    <ClientWorkSection />
     <ShowcaseSection />
     <MachineSection />
     <ServicesSection />
