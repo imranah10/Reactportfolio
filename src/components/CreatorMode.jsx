@@ -1,17 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, useInView, animate } from 'framer-motion';
-import {
-  FiInstagram, FiYoutube, FiFacebook, FiGlobe, FiLink, FiMail, FiDownload,
-  FiArrowUpRight, FiArrowRight, FiArrowLeft, FiZap, FiCalendar, FiUploadCloud,
-  FiShield, FiTrendingUp, FiPenTool, FiVideo, FiCheck,
-} from 'react-icons/fi';
+import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, useInView, useScroll, animate } from 'framer-motion';
+import { FiInstagram, FiYoutube, FiGlobe, FiMail, FiDownload, FiArrowUpRight, FiArrowLeft, FiCheck } from 'react-icons/fi';
 import { FaPinterestP } from 'react-icons/fa';
 import CLIENT_IMAGES from './clientWorkImages';
 
-/* ════════════════════════════════════════════════════════════════
-   DATA — real ventures, real numbers, real links
-════════════════════════════════════════════════════════════════ */
+/* ═══ v3 CINEMATIC — dark film, gold light ═══ */
+const GOLD='#f6c26b', PINK='#ff4ecd', CYAN='#4cd7f6';
+const EASE=[0.16,1,0.3,1];
+const css=`
+@keyframes v3marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes v3spin{to{transform:rotate(360deg)}}
+@keyframes v3float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(2deg)}}
+@keyframes v3aurora{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,-40px) scale(1.15)}}
+@keyframes v3grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-4%)}60%{transform:translate(-3%,-2%)}80%{transform:translate(4%,2%)}}
+.v3-outline{-webkit-text-stroke:2px rgba(246,194,107,.75);color:transparent}
+.v3-outline-w{-webkit-text-stroke:1.5px rgba(255,255,255,.35);color:transparent}
+.v3-gold{background:linear-gradient(100deg,#8a5a12,#f6c26b 35%,#fff3d6 50%,#f6c26b 65%,#8a5a12);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:v3shine 4s linear infinite}
+@keyframes v3shine{to{background-position:-200% 0}}
+.v3-card{transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s}
+.v3-card:hover{transform:translateY(-10px) rotate(-1deg);box-shadow:0 30px 80px -20px rgba(246,194,107,.35)}
+.v3-hide-scroll::-webkit-scrollbar{display:none}.v3-hide-scroll{scrollbar-width:none}
+`;
+
 const VENTURES = [
   {
     id: 'toolverse',
@@ -84,498 +95,37 @@ const VENTURES = [
   },
 ];
 
-const STATS = [
-  { n: 3, suffix: '', label: 'brands built & running' },
-  { n: 57, suffix: '', label: 'AI tools shipped' },
-  { n: 14, suffix: '', label: 'client pieces shipped' },
-  { n: 90, suffix: '', label: 'days of hands-free content' },
-];
 
-const PIPELINE = [
-  { icon: FiCalendar, step: '01', title: 'SCHEDULE', desc: '90-day content calendar in JSON — every post, caption & slot planned before a single frame is made.' },
-  { icon: FiZap, step: '02', title: 'CREATE', desc: 'AI-generated 4K visuals & motion reels rendered in batches — one master asset per brand, per day.' },
-  { icon: FiUploadCloud, step: '03', title: 'PUBLISH', desc: 'A Node.js engine on GitHub Actions posts to Instagram, Facebook, LinkedIn & Pinterest on prime-time clocks.' },
-  { icon: FiShield, step: '04', title: 'PROTECT', desc: 'Per-day caps, duplicate-proof locks, retry with backoff, honest failure alerts. Self-healing by design.' },
-  { icon: FiTrendingUp, step: '05', title: 'SCALE', desc: 'Geo-targeted delivery to US · UK · CA · AU · DE · NL and analytics feedback loops back into the schedule.' },
-];
+const STATS=[{n:3,s:'',l:'brands built & running'},{n:57,s:'+',l:'AI tools shipped'},{n:14,s:'',l:'client pieces — press play'},{n:90,s:'',l:'days hands-free content'}];
+const SERVICES=[
+ {t:'AI Video Creation',d:'Reels that stop thumbs. Concept → storyboard → AI render → captions → publish-ready.',items:['AI reels & promo videos','3D animation, original characters','Motion graphics & typography','Voice, music & sound design']},
+ {t:'Social Media Management',d:'Accounts run like systems — calendars, engines, prime-time clocks, zero missed posts.',items:['IG · FB · YT · Pinterest · LinkedIn','Automated posting pipelines','Hooks, captions & hashtags','Growth reports that mean something']},
+ {t:'Content & Design',d:'Thumbnails, carousels and brand kits engineered to be clicked, saved and shared.',items:['Thumbnails that get clicks','Carousels & story sets','Brand kits & visual identity','30–90 day content calendars']}];
 
-const SERVICES = [
-  {
-    icon: FiPenTool,
-    title: 'Content Creation',
-    desc: 'Scroll-stopping visuals and words engineered for each platform — not recycled templates.',
-    items: ['Brand kits & visual identity', 'Posts, carousels & story sets', 'Captions, hooks & hashtags', 'Thumbnails that get clicks', 'Content calendars (30–90 days)'],
-  },
-  {
-    icon: FiTrendingUp,
-    title: 'Social Media Management',
-    desc: 'I run accounts like systems — automated engines that post on time, every time, in the right timezone.',
-    items: ['Multi-platform handling (IG · FB · LinkedIn · Pinterest · YouTube)', 'Automated posting pipelines', 'Growth loops & engagement playbooks', 'Prime-time geo-targeting', 'Monthly growth reports'],
-  },
-  {
-    icon: FiVideo,
-    title: 'AI Video Creation',
-    desc: 'From 3D kids universes to luxury art reels — video produced end-to-end with an AI-assisted pipeline.',
-    items: ['Reels & Shorts (script to render)', '3D animation & original characters', 'AI voice, music & captions', 'Motion graphics & product demos', 'Weekly upload systems'],
-  },
-];
+const Counter=({to,s=''})=>{const r=useRef(null);const v=useInView(r,{once:true});const [n,setN]=useState(0);
+ useEffect(()=>{if(!v)return;const c=animate(0,to,{duration:1.8,ease:EASE,onUpdate:x=>setN(Math.round(x))});return()=>c.stop();},[v,to]);
+ return <span ref={r}>{n}{s}</span>;};
 
-const MARQUEE_ITEMS = [
-  'CONTENT CREATION', 'SOCIAL MEDIA MANAGEMENT', 'AI VIDEO', '3D ANIMATION',
-  'BRAND BUILDING', 'AUTOMATION ENGINES', 'REELS & SHORTS', 'GROWTH SYSTEMS',
-];
+const Magnetic=({children})=>{const r=useRef(null);const x=useSpring(useMotionValue(0),{stiffness:200,damping:16});const y=useSpring(useMotionValue(0),{stiffness:200,damping:16});
+ return <motion.div ref={r} style={{x,y,display:'inline-block'}} onMouseMove={e=>{const b=r.current.getBoundingClientRect();x.set((e.clientX-b.left-b.width/2)*.35);y.set((e.clientY-b.top-b.height/2)*.35);}} onMouseLeave={()=>{x.set(0);y.set(0);}}>{children}</motion.div>;};
 
-/* ════════════════════════════════════════════════════════════════
-   PRIMITIVES
-════════════════════════════════════════════════════════════════ */
-const EASE = [0.16, 1, 0.3, 1];
+const Reveal=({children,delay=0})=>(
+ <motion.div initial={{opacity:0,y:44}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:'-70px'}} transition={{duration:.9,delay,ease:EASE}}>{children}</motion.div>);
 
-const KineticWord = ({ word, delay = 0, gold = false }) => (
-  <span className="inline-flex overflow-hidden pb-[0.08em] -mb-[0.08em]">
-    {word.split('').map((ch, i) => (
-      <motion.span
-        key={`${ch}-${i}`}
-        initial={{ y: '110%', rotate: 6 }}
-        animate={{ y: 0, rotate: 0 }}
-        transition={{ delay: delay + i * 0.045, duration: 0.9, ease: EASE }}
-        className={`inline-block ${gold ? 'grad-text-gold' : ''}`}
-      >
-        {ch}
-      </motion.span>
-    ))}
-  </span>
-);
+const Head=({num,kicker,title})=>(
+ <div className="relative mb-14">
+  <span aria-hidden className="v3-outline-w absolute -top-14 -left-3 font-display font-extrabold leading-none select-none pointer-events-none" style={{fontSize:'clamp(6rem,16vw,12rem)',opacity:.5}}>{num}</span>
+  <Reveal><p className="font-mono text-[10px] tracking-[0.4em] mb-4" style={{color:GOLD}}>— {kicker}</p>
+  <h2 className="font-display font-extrabold tracking-tight leading-[0.95]" style={{fontSize:'clamp(2.6rem,7vw,5rem)'}}>{title}</h2></Reveal>
+ </div>);
 
-const Counter = ({ to, suffix = '' }) => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-40px' });
-  const [val, setVal] = useState(0);
-  useEffect(() => {
-    if (!inView) return undefined;
-    const c = animate(0, to, { duration: 1.6, ease: EASE, onUpdate: (v) => setVal(Math.round(v)) });
-    return () => c.stop();
-  }, [inView, to]);
-  return <span ref={ref}>{val}{suffix}</span>;
-};
+const CursorGlow=()=>{const x=useSpring(useMotionValue(-400),{stiffness:60,damping:20});const y=useSpring(useMotionValue(-400),{stiffness:60,damping:20});
+ useEffect(()=>{const f=e=>{x.set(e.clientX-260);y.set(e.clientY-260);};window.addEventListener('mousemove',f);return()=>window.removeEventListener('mousemove',f);},[x,y]);
+ return <motion.div aria-hidden className="fixed top-0 left-0 z-[1] pointer-events-none rounded-full hidden md:block" style={{x,y,width:520,height:520,background:'radial-gradient(circle,rgba(246,194,107,.09),transparent 65%)'}}/>;};
 
-const SectionHead = ({ num, kicker, title }) => (
-  <div className="relative mb-12 sm:mb-16">
-    <span
-      className="absolute -top-10 sm:-top-16 -left-2 font-display font-extrabold text-[clamp(5rem,14vw,11rem)] leading-none text-stroke select-none pointer-events-none"
-      aria-hidden="true"
-    >
-      {num}
-    </span>
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.7, ease: EASE }}
-      className="relative"
-    >
-      <p className="font-mono text-[10px] tracking-[0.3em] text-[#f6c26b] mb-3">{kicker}</p>
-      <h2 className="font-display font-extrabold text-[clamp(2.2rem,6vw,4rem)] tracking-tight leading-none">{title}</h2>
-    </motion.div>
-  </div>
-);
+const Progress=()=>{const {scrollYProgress}=useScroll();const sx=useSpring(scrollYProgress,{stiffness:120,damping:24});
+ return <motion.div className="fixed top-0 left-0 right-0 h-[3px] z-[80] origin-left" style={{scaleX:sx,background:`linear-gradient(90deg,${PINK},${GOLD},${CYAN})`}}/>;};
 
-/** Mouse-tracked 3D tilt card with shine sweep */
-const Tilt = ({ children, className = '', glow = 'glow-gold', ...rest }) => {
-  const ref = useRef(null);
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const rx = useSpring(useTransform(my, [-0.5, 0.5], [9, -9]), { stiffness: 180, damping: 18 });
-  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-9, 9]), { stiffness: 180, damping: 18 });
-  const shineX = useTransform(mx, [-0.5, 0.5], ['20%', '80%']);
-
-  const onMove = (e) => {
-    const r = ref.current.getBoundingClientRect();
-    mx.set((e.clientX - r.left) / r.width - 0.5);
-    my.set((e.clientY - r.top) / r.height - 0.5);
-  };
-
-  return (
-    <motion.div
-      ref={ref}
-      onMouseMove={onMove}
-      onMouseLeave={() => { mx.set(0); my.set(0); }}
-      style={{ rotateX: rx, rotateY: ry, transformStyle: 'preserve-3d', perspective: 900 }}
-      className={`group relative ${className}`}
-      {...rest}
-    >
-      <div className={`absolute -inset-px rounded-[inherit] opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${glow}`} />
-      {children}
-      <motion.div
-        style={{ left: shineX }}
-        className="pointer-events-none absolute top-0 bottom-0 w-24 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent opacity-0 group-hover:animate-shine"
-        aria-hidden="true"
-      />
-    </motion.div>
-  );
-};
-
-/* ════════════════════════════════════════════════════════════════
-   SECTIONS
-════════════════════════════════════════════════════════════════ */
-const ROLES = ['Content Creator', 'Social Media Manager', 'AI Video Creator', 'Brand Builder'];
-
-const useRoleScramble = () => {
-  const [idx, setIdx] = useState(0);
-  const [text, setText] = useState(ROLES[0]);
-  useEffect(() => {
-    const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#@$%&*';
-    const target = ROLES[idx];
-    let iter = 0;
-    let raf;
-    let hold;
-    const run = () => {
-      setText(target.split('').map((ch, i) => (i < iter ? ch : ch === ' ' ? ' ' : CHARS[Math.floor(Math.random() * CHARS.length)])).join(''));
-      iter += 0.6;
-      if (iter <= target.length) raf = requestAnimationFrame(run);
-      else hold = setTimeout(() => setIdx((i) => (i + 1) % ROLES.length), 2100);
-    };
-    raf = requestAnimationFrame(run);
-    return () => { cancelAnimationFrame(raf); clearTimeout(hold); };
-  }, [idx]);
-  return text;
-};
-
-const CreatorHero = () => {
-  const role = useRoleScramble();
-  return (
-    <section className="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
-      {/* aurora background */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <div className="grid-bg absolute inset-0 opacity-60" />
-        <div className="absolute -top-44 left-[8%] w-[560px] h-[560px] rounded-full bg-[#ff4ecd]/[0.09] blur-[130px] animate-aurora-a" />
-        <div className="absolute top-[30%] -right-44 w-[600px] h-[600px] rounded-full bg-[#f6c26b]/[0.08] blur-[140px] animate-aurora-b" />
-        <div className="absolute -bottom-56 left-[30%] w-[520px] h-[520px] rounded-full bg-cyan/[0.07] blur-[130px] animate-aurora-a" />
-      </div>
-
-      <div className="max-w-[1200px] mx-auto px-5 md:px-8 w-full relative grid lg:grid-cols-[1.12fr_0.88fr] gap-12 lg:gap-14 items-center">
-        <div className="min-w-0">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.15, duration: 0.6 }}
-            className="inline-flex items-center gap-3 font-mono text-[10px] sm:text-[11px] tracking-[0.25em] text-mute border border-line rounded-full px-4 py-2 mb-7"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#f6c26b] animate-pulse-dot" />
-            3 BRANDS · 1 OPERATOR · OPEN FOR HIRE
-          </motion.div>
-
-          <h1 className="font-display font-extrabold leading-[0.95] tracking-tight text-[clamp(2.6rem,5.6vw,4.4rem)]">
-          <KineticWord word="I" delay={1.2} /> <KineticWord word="BUILD" delay={1.28} />
-          <br />
-          <KineticWord word="BRANDS" delay={1.45} gold />
-          <br />
-          <KineticWord word="THAT" delay={1.7} /> <KineticWord word="BLOW" delay={1.8} /> <KineticWord word="UP." delay={1.9} gold />
-        </h1>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2.1, duration: 0.5 }}
-          className="mt-5 font-mono text-sm sm:text-base text-[#f6c26b] h-7"
-        >
-          <span className="text-mute">&gt;_</span> {role}
-          <span className="inline-block w-[9px] h-[1.1em] bg-[#f6c26b]/80 ml-1 align-text-bottom animate-pulse" />
-        </motion.div>
-
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.25, duration: 0.7 }}
-          className="mt-6 max-w-[560px] text-mute text-[15px] sm:text-base leading-relaxed"
-        >
-          I'm <span className="text-ink font-medium">Imran Ahmad</span> — a developer-turned-creator who
-          doesn't just post content, he <span className="text-ink font-medium">builds machines that grow brands</span>.
-          Three live ventures. One automation engine. Zero missed posts.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.4, duration: 0.7 }}
-          className="mt-9 flex flex-wrap items-center gap-3.5"
-        >
-          <a
-            href="mailto:imranaha310@gmail.com?subject=Hiring%20—%20Content%20/%20Social%20Media%20/%20AI%20Video"
-            className="group inline-flex items-center gap-2.5 bg-[#f6c26b] text-bg font-semibold text-sm px-6 py-3.5 rounded-xl hover:bg-[#ffde9e] transition-colors duration-300"
-          >
-            Hire Me
-            <FiArrowUpRight className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" size={15} />
-          </a>
-          <a
-            href="/Imran_Ahmad_Creator_Resume.pdf"
-            download="Imran-Ahmad-Creator-Resume.pdf"
-            className="inline-flex items-center gap-2.5 border border-line-strong text-ink font-medium text-sm px-6 py-3.5 rounded-xl hover:border-[#f6c26b]/60 hover:text-[#f6c26b] transition-colors duration-300"
-          >
-            <FiDownload size={15} /> Creator Resume
-          </a>
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 text-mute hover:text-cyan font-mono text-[11px] tracking-[0.18em] px-2 py-3.5 transition-colors"
-          >
-            <FiArrowLeft size={13} /> SWITCH TO DEV MODE
-          </Link>
-        </motion.div>
-        </div>
-
-        {/* studio visual — AI-generated */}
-        <motion.div
-          initial={{ opacity: 0, y: 34, scale: 0.96 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ delay: 2.0, duration: 1.0, ease: EASE }}
-          className="relative w-full max-w-[460px] mx-auto lg:max-w-none"
-        >
-          <div className="absolute -inset-3 rounded-[2.2rem] bg-gradient-to-br from-[#f6c26b]/25 via-[#ff4ecd]/12 to-cyan/20 blur-2xl opacity-70" aria-hidden="true" />
-          <div className="relative rounded-[1.75rem] border border-line-strong overflow-hidden shadow-2xl bg-panel">
-            <img
-              src="/creator/work/hero-studio.jpg"
-              alt="Imran's creator studio — cinema camera, golden ring light and live analytics dashboards"
-              className="w-full h-auto object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10 pointer-events-none" aria-hidden="true" />
-            <div className="absolute top-4 left-4 font-mono text-[9px] tracking-[0.25em] text-white/70 bg-black/50 backdrop-blur-md border border-white/15 rounded-lg px-2.5 py-1.5">
-              THE STUDIO
-            </div>
-            <div className="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2">
-              {['3 LIVE BRANDS', '90-DAY ENGINE', '60+ VIDEOS'].map((chip) => (
-                <span key={chip} className="font-mono text-[9px] tracking-[0.18em] bg-black/55 backdrop-blur-md border border-white/15 text-white/85 rounded-lg px-2.5 py-1.5">
-                  {chip}
-                </span>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-      </div>
-
-      <motion.a
-        href="#ventures"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2.8 }}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 font-mono text-[9px] tracking-[0.35em] text-faint hover:text-[#f6c26b] transition-colors"
-        aria-label="Scroll down"
-      >
-        <motion.div animate={{ y: [0, 6, 0] }} transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }} className="flex flex-col items-center gap-2">
-          EXPLORE
-          <FiArrowRight size={12} className="rotate-90" />
-        </motion.div>
-      </motion.a>
-    </section>
-  );
-};
-
-const CreatorMarquee = () => (
-  <div className="relative py-8 border-y border-line bg-surface/40">
-    <div className="flex overflow-hidden mask-fade-x" aria-hidden="true">
-      <div className="flex shrink-0 items-center gap-10 pr-10 animate-marquee">
-        {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
-          <span key={i} className="flex items-center gap-10 shrink-0">
-            <span className="font-display font-bold text-2xl sm:text-3xl tracking-tight whitespace-nowrap bg-gradient-to-r from-[#f6c26b] via-[#ffe2ae] to-[#f6c26b] bg-clip-text text-transparent">{item}</span>
-            <span className={`w-2 h-2 rotate-45 ${i % 2 ? 'bg-[#ff4ecd]' : 'bg-[#f6c26b]'}`} />
-          </span>
-        ))}
-      </div>
-    </div>
-  </div>
-);
-
-const StatsBar = () => (
-  <section className="relative py-16 sm:py-20">
-    <div className="max-w-[1200px] mx-auto px-5 md:px-8">
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {STATS.map((s, i) => (
-          <motion.div
-            key={s.label}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ delay: i * 0.08, duration: 0.7, ease: EASE }}
-            className="panel rounded-2xl p-6 sm:p-7 relative overflow-hidden"
-          >
-            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#f6c26b]/50 to-transparent" />
-            <div className="font-display font-extrabold text-[clamp(2.4rem,5vw,3.6rem)] leading-none grad-text-gold">
-              <Counter to={s.n} suffix={s.suffix} />
-            </div>
-            <div className="font-mono text-[10px] tracking-[0.18em] text-mute mt-3 uppercase">{s.label}</div>
-          </motion.div>
-        ))}
-      </div>
-    </div>
-  </section>
-);
-
-const VentureCard = ({ v, i }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 40 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: '-60px' }}
-    transition={{ delay: i * 0.12, duration: 0.8, ease: EASE }}
-  >
-    <Tilt
-      className="panel rounded-3xl p-6 sm:p-8 h-full cursor-pointer"
-      onClick={() => window.open(v.links[0].href, '_blank', 'noopener,noreferrer')}
-      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.open(v.links[0].href, '_blank', 'noopener,noreferrer'); } }}
-      role="link"
-      tabIndex={0}
-      aria-label={`Open ${v.name}`}
-    >
-      <div className="flex items-start justify-between gap-4 mb-6">
-        <div>
-          <p className="font-mono text-[9px] tracking-[0.3em] mb-2" style={{ color: v.accent }}>{v.tag}</p>
-          <h3 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight">{v.name}</h3>
-        </div>
-        {/* monogram with brand ring */}
-        <div className="relative shrink-0" style={{ perspective: 600 }}>
-          <div className="absolute -inset-1 rounded-2xl blur-md opacity-40" style={{ background: v.ring }} />
-          <div className="relative w-16 h-16 rounded-2xl bg-bg border border-line-strong flex items-center justify-center overflow-hidden" style={{ transform: 'translateZ(30px)' }}>
-            <img src={v.logo} alt={`${v.name} logo`} className="w-full h-full object-contain p-2.5" loading="lazy" />
-          </div>
-        </div>
-      </div>
-
-      <p className="text-mute text-sm leading-relaxed mb-6">{v.desc}</p>
-
-      <div className="flex flex-wrap gap-2 mb-6">
-        {v.metrics.map((m) => (
-          <span key={m} className="font-mono text-[10px] px-2.5 py-1.5 rounded-lg border border-line bg-panel text-mute">{m}</span>
-        ))}
-      </div>
-
-      {/* mock social profile strip */}
-      <div className="rounded-2xl border border-line bg-bg/60 p-4 mb-5 flex items-center gap-4">
-        <div className="w-12 h-12 rounded-full p-[2.5px] shrink-0" style={{ background: v.profile.ring }}>
-          <div className="w-full h-full rounded-full bg-bg flex items-center justify-center overflow-hidden">
-            <img src={v.logo} alt="" className="w-8 h-8 object-contain" loading="lazy" />
-          </div>
-        </div>
-        <div className="min-w-0">
-          <div className="flex items-center gap-1.5">
-            <span className="font-semibold text-[13px] text-ink truncate">{v.profile.name}</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="#4cd7f6" aria-hidden="true">
-              <path d="M12 2l2.4 2.4 3.3-.5 1 3.2 3 1.5-1.2 3.2 1.2 3.2-3 1.5-1 3.2-3.3-.5L12 22l-2.4-2.4-3.3.5-1-3.2-3-1.5L3.5 12 2.3 8.8l3-1.5 1-3.2 3.3.5L12 2zm-1.2 13.3l5-5-1.4-1.4-3.6 3.6-1.8-1.8-1.4 1.4 3.2 3.2z" />
-            </svg>
-          </div>
-          <div className="font-mono text-[10px] text-cyan truncate">{v.profile.handle}</div>
-          <div className="font-body text-[11px] text-mute truncate">{v.profile.bio}</div>
-          <div className="font-mono text-[9px] tracking-[0.18em] text-faint mt-1">{v.profile.stat.toUpperCase()}</div>
-        </div>
-      </div>
-
-      <div className="flex flex-col gap-2">
-        {v.links.map((l) => (
-          <a
-            key={l.href}
-            href={l.href}
-            target="_blank"
-            rel="noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="group/link flex items-center gap-3 font-mono text-[11px] text-mute hover:text-ink transition-colors"
-          >
-            <l.icon size={14} style={{ color: v.accent }} />
-            <span className="truncate">{l.label}</span>
-            <FiArrowUpRight size={11} className="ml-auto opacity-0 group-hover/link:opacity-100 transition-opacity shrink-0" />
-          </a>
-        ))}
-      </div>
-
-      {/* whole-card click hint */}
-      <div
-        className="mt-5 inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.22em] transition-all duration-300 group-hover:gap-3"
-        style={{ color: v.accent }}
-      >
-        OPEN {v.name.toUpperCase()}
-        <FiArrowUpRight size={12} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-      </div>
-    </Tilt>
-  </motion.div>
-);
-
-const OperatorStrip = () => (
-  <section className="relative pb-2 sm:pb-6">
-    <div className="max-w-[1200px] mx-auto px-5 md:px-8">
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.8, ease: EASE }}
-        className="panel rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8 relative overflow-hidden"
-      >
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#ff4ecd]/50 to-transparent" />
-        <div className="relative shrink-0">
-          <div className="absolute -inset-1 rounded-3xl blur-md opacity-40 bg-gradient-to-br from-[#f6c26b] via-[#ff4ecd] to-cyan" />
-          <img
-            src="/creator/work/imran-portrait.jpg"
-            alt="Imran Ahmad — the creator behind the three brands"
-            loading="lazy"
-            className="relative w-28 h-32 sm:w-32 sm:h-36 rounded-3xl object-cover object-top"
-          />
-        </div>
-        <div className="min-w-0 text-center sm:text-left">
-          <p className="font-mono text-[9px] tracking-[0.3em] text-[#f6c26b] mb-2">THE OPERATOR</p>
-          <h3 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight mb-2">One human. Three brands. Zero missed posts.</h3>
-          <p className="text-mute text-sm leading-relaxed max-w-[560px] mx-auto sm:mx-0">
-            I'm <span className="text-ink font-medium">Imran Ahmad</span> — a developer-turned-creator from Bihar, India. I design the visuals,
-            write the hooks, render the videos and code the engines that publish them. AI-assisted, human-directed — shipped on time, every time.
-          </p>
-          <div className="flex flex-wrap justify-center sm:justify-start gap-2 mt-4">
-            {['Developer-turned-creator', 'AI-native stack', 'Bihar, India', 'Open for hire'].map((c) => (
-              <span key={c} className="font-mono text-[10px] px-2.5 py-1.5 rounded-lg border border-line bg-panel text-mute">{c}</span>
-            ))}
-          </div>
-        </div>
-      </motion.div>
-    </div>
-  </section>
-);
-
-
-
-
-const VenturesTabs = () => {
-  const [open, setOpen] = useState('toolverse');
-  return (
-    <div>
-      <div className="flex flex-wrap gap-3 mb-6" role="tablist" aria-label="Three brands">
-        {VENTURES.map((v) => (
-          <button key={v.id} role="tab" aria-selected={open===v.id} onClick={() => setOpen(open===v.id ? null : v.id)}
-            className={`font-mono text-[11px] tracking-[0.18em] px-5 py-3 rounded-xl border transition-all ${open===v.id ? 'text-bg font-bold' : 'text-mute border-line hover:text-ink'}`}
-            style={open===v.id ? { background: v.accent, borderColor: v.accent } : {}}>
-            {v.name.toUpperCase()} {open===v.id ? '−' : '+'}
-          </button>
-        ))}
-      </div>
-      {VENTURES.filter((v) => v.id===open).map((v,i) => (
-        <motion.div key={v.id} initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:0.5,ease:EASE}} className="max-w-[760px]">
-          <VentureCard v={v} i={i} />
-        </motion.div>
-      ))}
-      {!open && <p className="text-mute text-sm">Tap a brand tab to open it.</p>}
-    </div>
-  );
-};
-
-const ExperienceSection = () => (
-  <section id="experience" className="relative py-20 sm:py-28 border-t border-line">
-    <div className="max-w-[1200px] mx-auto px-5 md:px-8">
-      <SectionHead num="02" kicker="EXPERIENCE" title={<>Currently editing<br /><span className="grad-text-gold">for real clients</span></>} />
-      <div className="panel rounded-3xl p-7 sm:p-10 relative overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#f6c26b]/60 to-transparent" />
-        <p className="font-mono text-[10px] tracking-[0.3em] text-[#f6c26b] mb-3">9 DEC 2026 — PRESENT</p>
-        <h3 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight">AI Video Editor · <a className="grad-text-gold hover:underline" href="https://vbfstudios.com/" target="_blank" rel="noreferrer">VBF Studios</a></h3>
-        <p className="text-mute text-[15px] leading-relaxed mt-4 max-w-[720px]">Creating AI reels, promo videos, thumbnails, carousels and social content for client brands — from concept and storyboard to final render, captions and publish-ready files.</p>
-        <div className="flex flex-wrap gap-2 mt-6">
-          {['Event Hub','FinkiBaat','FinMind','Robus India','Trail-A-Thon'].map((b)=>(<span key={b} className="font-mono text-[10px] px-3 py-2 rounded-lg border border-line bg-panel text-mute">{b}</span>))}
-        </div>
-      </div>
-    </div>
-  </section>
-);
-
-/* ═══ CLIENT WORK v2 — playable reels, carousels, thumbnails ═══ */
 const WORK = [
   { id:'eventhub-snowglobe', brand:'Event Hub', type:'Reel', title:'Snow Globe — Merryland Christmas Carnival', img:'eventhub-snowglobe.jpg', video:'eventhub-snowglobe', href:'https://www.instagram.com/eventt_huubbb/', accent:'#ff4ecd' },
   { id:'eventhub-cardinal', brand:'Event Hub', type:'Reel', title:'Cardinal Carnival — promo reel', img:'eventhub-cardinal.jpg', video:'eventhub-cardinal', href:'https://www.instagram.com/eventt_huubbb/', accent:'#ff4ecd' },
@@ -595,6 +145,7 @@ const WORK = [
 const WORK_BRANDS = ['All Work','Event Hub','FinkiBaat','FinMind','Robus India','Trail-A-Thon','ChatSpark'];
 const WORK_TYPES = ['All','Reel','Carousel','Thumbnail'];
 const TYPE_STYLE = { Reel:['▶ REEL','#ff4ecd'], Carousel:['▦ CAROUSEL','#4cd7f6'], Thumbnail:['◈ THUMBNAIL','#f6c26b'] };
+
 
 const WorkLightbox = ({ item, onClose }) => {
   const [src, setSrc] = useState(null);
@@ -642,251 +193,213 @@ const WorkLightbox = ({ item, onClose }) => {
   );
 };
 
-const ClientWorkSection = () => {
-  const [brand, setBrand] = useState('All Work');
-  const [type, setType] = useState('All');
-  const [open, setOpen] = useState(null);
-  const shown = WORK.filter((w)=>(brand==='All Work'||w.brand===brand)&&(type==='All'||w.type===type));
-  return (
-    <section id="client-work" className="relative py-20 sm:py-28 border-t border-line overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <div className="absolute top-0 left-[15%] w-[480px] h-[480px] rounded-full bg-[#ff4ecd]/[0.06] blur-[130px] animate-aurora-a" />
-        <div className="absolute bottom-0 right-[10%] w-[480px] h-[480px] rounded-full bg-[#f6c26b]/[0.06] blur-[130px] animate-aurora-b" />
-      </div>
-      <div className="max-w-[1200px] mx-auto px-5 md:px-8 relative">
-        <SectionHead num="03" kicker="CLIENT WORK · PRESS PLAY" title={<>Real work. Real brands.<br /><span className="grad-text-gold">Press play &amp; watch.</span></>} />
-        <p className="max-w-[680px] text-mute text-[15px] leading-relaxed mb-8 -mt-4">Every reel below plays right here — no redirects, no mockups. Filter by brand or by format: <span className="text-ink font-medium">Reels, Carousels &amp; Thumbnails</span> I shipped for client brands at VBF Studios.</p>
-        <div className="flex flex-wrap gap-2.5 mb-3" role="tablist" aria-label="Filter by brand">
-          {WORK_BRANDS.map((b)=>(
-            <button key={b} onClick={()=>setBrand(b)} className={`font-mono text-[10px] tracking-[0.16em] px-4 py-2.5 rounded-full border transition-all duration-300 ${brand===b?'bg-[#f6c26b] text-bg font-bold border-[#f6c26b] shadow-[0_0_24px_rgba(246,194,107,0.35)]':'text-mute border-line hover:text-ink hover:border-line-strong'}`}>{b.toUpperCase()}</button>
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-2.5 mb-10" role="tablist" aria-label="Filter by type">
-          {WORK_TYPES.map((t)=>(
-            <button key={t} onClick={()=>setType(t)} className={`font-mono text-[10px] tracking-[0.16em] px-4 py-2 rounded-full border transition-all duration-300 ${type===t?'bg-white text-black font-bold border-white':'text-faint border-line/70 hover:text-ink'}`}>{t==='All'?'ALL FORMATS':`${TYPE_STYLE[t][0]}S`}</button>
-          ))}
-          <span className="font-mono text-[10px] tracking-[0.2em] text-faint self-center ml-1">{shown.length} PIECES</span>
-        </div>
-        <motion.div layout className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
-          <AnimatePresence mode="popLayout">
-          {shown.map((w)=>(
-            <motion.button layout key={w.id} initial={{opacity:0,scale:0.94}} animate={{opacity:1,scale:1}} exit={{opacity:0,scale:0.94}} transition={{duration:0.45,ease:EASE}}
-              onClick={()=>setOpen(w)} className="group relative text-left overflow-hidden rounded-[1.4rem] border border-line bg-panel focus:outline-none focus:ring-2 focus:ring-[#f6c26b]" aria-label={`Open ${w.title}`}>
-              <img src={CLIENT_IMAGES[w.img]} alt={`${w.brand} — ${w.title}`} loading="lazy" className="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-[1.07]" />
-              <span className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/10 to-black/25 opacity-90 group-hover:opacity-100 transition-opacity" />
-              <span className="absolute top-3 left-3 font-mono text-[8.5px] font-bold tracking-[0.2em] px-2.5 py-1.5 rounded-full text-black" style={{background:TYPE_STYLE[w.type][1]}}>{TYPE_STYLE[w.type][0]}</span>
-              {w.video && <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-white/12 backdrop-blur-md border border-white/35 flex items-center justify-center text-white text-xl transition-all duration-500 group-hover:scale-110 group-hover:bg-[#f6c26b] group-hover:text-black group-hover:shadow-[0_0_40px_rgba(246,194,107,0.55)]">▶</span>}
-              {w.slides && <span className="absolute top-3 right-3 font-mono text-[9px] px-2 py-1 rounded-md bg-black/60 backdrop-blur text-white/90">1/{w.slides.length}</span>}
-              <span className="absolute inset-x-0 bottom-0 p-4">
-                <span className="block font-mono text-[8.5px] tracking-[0.26em] mb-1" style={{color:w.accent}}>{w.brand.toUpperCase()}</span>
-                <span className="block font-display font-bold text-[13.5px] leading-snug text-white">{w.title}</span>
-                <span className="block font-mono text-[9px] tracking-[0.18em] text-white/55 mt-1.5">{w.video?'TAP TO PLAY':w.slides?'TAP TO SWIPE':'TAP TO VIEW'}</span>
-              </span>
-            </motion.button>
-          ))}
-          </AnimatePresence>
-        </motion.div>
-        {shown.length===0 && <p className="text-mute text-sm py-10 text-center">No pieces in this combination yet — try another filter.</p>}
-      </div>
-      <AnimatePresence>{open && <WorkLightbox item={open} onClose={()=>setOpen(null)} />}</AnimatePresence>
-    </section>
-  );
-};
 
-const MachineSection = () => (
-  <section id="machine" className="relative py-20 sm:py-28 border-t border-line">
-    <div className="max-w-[1200px] mx-auto px-5 md:px-8">
-      <SectionHead num="05" kicker="WHY I'M DIFFERENT" title={<>I don't post content.<br /><span className="grad-text-gold">I build engines</span> that post it.</>} />
 
-      <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.7, ease: EASE }}
-        className="max-w-[680px] text-mute text-[15px] leading-relaxed mb-12"
-      >
-        Most creators make posts. I shipped a <span className="text-ink font-medium">self-running content factory</span>:
-        a Node.js engine on GitHub Actions that has executed a 90-day calendar across four platforms — with duplicate locks,
-        prime-time geo-targeting and honest failure alerts. While others sleep, my brands still publish.
-      </motion.p>
-
-      {/* pipeline */}
-      <div className="relative">
-        <div className="hidden lg:block absolute top-[64px] left-[4%] right-[4%] h-[3px] rounded-full pipeline-flow opacity-70" aria-hidden="true" />
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {PIPELINE.map((p, i) => (
-            <motion.div
-              key={p.step}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ delay: i * 0.1, duration: 0.7, ease: EASE }}
-              className="panel rounded-2xl p-5 relative z-10"
-            >
-              <div className="w-10 h-10 rounded-xl bg-bg border border-line-strong flex items-center justify-center mb-4">
-                <p.icon size={16} className="text-[#f6c26b]" />
-              </div>
-              <div className="font-mono text-[9px] tracking-[0.3em] text-faint mb-1.5">{p.step}</div>
-              <div className="font-display font-bold text-lg tracking-tight mb-2">{p.title}</div>
-              <p className="text-mute text-[12.5px] leading-relaxed">{p.desc}</p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7, ease: EASE }}
-        className="mt-8 panel rounded-2xl p-5 sm:p-6 flex flex-wrap items-center gap-x-8 gap-y-3"
-      >
-        <span className="font-mono text-[10px] tracking-[0.25em] text-[#f6c26b]">LIVE ENGINE PROOF</span>
-        {['90-day schedule', '4 platforms automated', '2 slots/day', 'geo-targeted 6 countries', 'duplicate-proof state machine'].map((t) => (
-          <span key={t} className="flex items-center gap-2 text-mute text-[12.5px]">
-            <FiCheck size={13} className="text-lime" /> {t}
-          </span>
-        ))}
-      </motion.div>
-    </div>
-  </section>
-);
-
-const ServicesSection = () => (
-  <section id="services" className="relative py-20 sm:py-28 border-t border-line">
-    <div className="max-w-[1200px] mx-auto px-5 md:px-8">
-      <SectionHead num="06" kicker="HIRE ME FOR" title={<>What I can run<br /><span className="grad-text-gold">for your brand</span></>} />
-
-      <div className="grid md:grid-cols-3 gap-5">
-        {SERVICES.map((s, i) => (
-          <motion.div
-            key={s.title}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ delay: i * 0.12, duration: 0.8, ease: EASE }}
-          >
-            <Tilt className="panel rounded-3xl p-7 h-full">
-              <div className="w-12 h-12 rounded-2xl bg-bg border border-line-strong flex items-center justify-center mb-6">
-                <s.icon size={20} className="text-[#f6c26b]" />
-              </div>
-              <h3 className="font-display font-extrabold text-2xl tracking-tight mb-3">{s.title}</h3>
-              <p className="text-mute text-sm leading-relaxed mb-5">{s.desc}</p>
-              <ul className="flex flex-col gap-2.5">
-                {s.items.map((it) => (
-                  <li key={it} className="flex items-start gap-2.5 text-[13px] text-mute">
-                    <FiCheck size={14} className="text-lime mt-0.5 shrink-0" /> {it}
-                  </li>
-                ))}
-              </ul>
-            </Tilt>
-          </motion.div>
-        ))}
-      </div>
-    </div>
-  </section>
-);
-
-const HireSection = () => (
-  <section id="hire" className="relative py-24 sm:py-32 border-t border-line overflow-hidden">
-    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-      <div className="absolute left-1/2 top-1/2 w-[700px] h-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#ff4ecd]/[0.05] blur-[120px] animate-aurora-c" />
-    </div>
-    <div className="max-w-[900px] mx-auto px-5 md:px-8 text-center relative">
-      <motion.p
-        initial={{ opacity: 0, y: 14 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, ease: EASE }}
-        className="font-mono text-[10px] tracking-[0.3em] text-[#f6c26b] mb-5"
-      >
-        READY WHEN YOU ARE
-      </motion.p>
-      <motion.h2
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8, ease: EASE }}
-        className="font-display font-extrabold text-[clamp(2.4rem,7vw,4.6rem)] leading-[1.02] tracking-tight mb-6"
-      >
-        Let's make your brand<br /><span className="grad-text-gold">impossible to ignore.</span>
-      </motion.h2>
-      <motion.p
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.1, duration: 0.7, ease: EASE }}
-        className="text-mute max-w-[540px] mx-auto mb-10"
-      >
-        Content creation, social media management or AI video — tell me what you're building,
-        and I'll show you the engine that runs it.
-      </motion.p>
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.2, duration: 0.7, ease: EASE }}
-        className="flex flex-wrap items-center justify-center gap-3.5"
-      >
-        <a
-          href="mailto:imranaha310@gmail.com?subject=Hiring%20—%20Content%20/%20Social%20Media%20/%20AI%20Video"
-          className="group inline-flex items-center gap-2.5 bg-[#f6c26b] text-bg font-semibold text-sm px-7 py-4 rounded-xl hover:bg-[#ffde9e] transition-colors duration-300"
-        >
-          <FiMail size={15} /> imranaha310@gmail.com
-        </a>
-        <a
-          href="/Imran_Ahmad_Creator_Resume.pdf"
-          download="Imran-Ahmad-Creator-Resume.pdf"
-          className="inline-flex items-center gap-2.5 border border-line-strong text-ink font-medium text-sm px-7 py-4 rounded-xl hover:border-[#f6c26b]/60 hover:text-[#f6c26b] transition-colors duration-300"
-        >
-          <FiDownload size={15} /> Download Resume
-        </a>
-      </motion.div>
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.35, duration: 0.7 }}
-        className="mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-3"
-      >
-        {[
-          { icon: FiInstagram, label: 'Aurelian Canvas', href: 'https://www.instagram.com/aureliancanvas/' },
-          { icon: FiYoutube, label: 'Pipsio Kids', href: 'https://www.youtube.com/@pipsiokidsofficial' },
-          { icon: FiGlobe, label: 'ToolVerse', href: 'https://toolverse-official.vercel.app/' },
-          { icon: FaPinterestP, label: 'Pinterest', href: 'https://in.pinterest.com/AurelianCanvas/' },
-        ].map((l) => (
-          <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-mute hover:text-[#f6c26b] transition-colors">
-            <l.icon size={14} /> {l.label}
-          </a>
-        ))}
-      </motion.div>
-    </div>
-  </section>
-);
-
-/* ════════════════════════════════════════════════════════════════
-   PAGE
-════════════════════════════════════════════════════════════════ */
-const CreatorMode = () => (
-  <div className="relative overflow-x-clip">
-    <CreatorHero />
-    <CreatorMarquee />
-    <StatsBar />
-    <OperatorStrip />
-
-    <section id="ventures" className="relative py-20 sm:py-28">
-      <div className="max-w-[1200px] mx-auto px-5 md:px-8">
-        <SectionHead num="01" kicker="PROOF OF WORK" title={<>Three brands,<br /><span className="grad-text-gold">built from zero</span></>} />
-        <VenturesTabs />
-      </div>
-    </section>
-
-    <ExperienceSection />
-    <ClientWorkSection />
-    <MachineSection />
-    <ServicesSection />
-    <HireSection />
+const Hero=({onPlay})=>{
+ const {scrollY}=useScroll();const py=useTransform(scrollY,[0,700],[0,140]);const oy=useTransform(scrollY,[0,700],[0,-90]);
+ const words=['I','BUILD','BRANDS','THAT','BLOW','UP.'];
+ return (
+ <section className="relative min-h-screen overflow-hidden flex flex-col justify-center pt-28 pb-10">
+  <div aria-hidden className="absolute inset-0 pointer-events-none">
+   <div className="absolute rounded-full" style={{width:700,height:700,top:-260,right:-160,background:'radial-gradient(circle,rgba(246,194,107,.20),transparent 65%)',filter:'blur(40px)',animation:'v3aurora 11s ease-in-out infinite'}}/>
+   <div className="absolute rounded-full" style={{width:620,height:620,bottom:-280,left:-180,background:'radial-gradient(circle,rgba(255,78,205,.14),transparent 65%)',filter:'blur(40px)',animation:'v3aurora 13s ease-in-out infinite reverse'}}/>
+   <motion.div style={{y:oy}} className="v3-outline absolute whitespace-nowrap font-display font-extrabold select-none" >
+     <span style={{fontSize:'clamp(7rem,22vw,20rem)',opacity:.16,display:'block',lineHeight:.85}}>IMRAN AHMAD</span></motion.div>
   </div>
-);
+  <div className="relative max-w-[1240px] mx-auto px-5 md:px-8 w-full grid lg:grid-cols-[1.15fr_.85fr] gap-14 items-center">
+   <div>
+    <motion.div initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:.15}} className="inline-flex items-center gap-3 font-mono text-[10px] tracking-[0.3em] border rounded-full px-4 py-2 mb-8" style={{borderColor:'rgba(246,194,107,.4)',color:GOLD}}>
+     <span className="w-2 h-2 rounded-full animate-pulse" style={{background:GOLD}}/> AI VIDEO EDITOR @ VBF STUDIOS · OPEN FOR HIRE</motion.div>
+    <h1 className="font-display font-extrabold leading-[0.88] tracking-tight" style={{fontSize:'clamp(3.4rem,9vw,7.5rem)'}}>
+     {words.map((w,i)=>(<span key={i} className="inline-block overflow-hidden pb-2 -mb-2 mr-[0.22em]">
+       <motion.span className={`inline-block ${['BRANDS','UP.'].includes(w)?'v3-gold':''}`} initial={{y:'115%',rotate:5}} animate={{y:0,rotate:0}} transition={{delay:.25+i*.11,duration:.95,ease:EASE}}>{w}</motion.span></span>))}
+    </h1>
+    <motion.p initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:1.05}} className="mt-7 max-w-[560px] text-[16px] leading-relaxed" style={{color:'rgba(255,255,255,.68)'}}>
+     I'm <b className="text-white">Imran Ahmad</b> — developer-turned-creator. I don't just post content, I build
+     <b className="text-white"> machines that grow brands</b>: AI reels, carousels, thumbnails and automation engines
+     shipping for real client brands, every single day.</motion.p>
+    <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:1.2}} className="mt-10 flex flex-wrap gap-4 items-center">
+     <Magnetic><a href="mailto:imranaha310@gmail.com?subject=Hiring%20—%20AI%20Video%20/%20Content%20/%20Social%20Media" className="inline-flex items-center gap-2 font-bold text-sm px-8 py-4 rounded-full text-black" style={{background:`linear-gradient(100deg,${GOLD},#ffe2ae)`,boxShadow:'0 18px 50px -12px rgba(246,194,107,.65)'}}>Hire Me <FiArrowUpRight/></a></Magnetic>
+     <Magnetic><button onClick={()=>onPlay(WORK[0])} className="inline-flex items-center gap-3 font-semibold text-sm px-7 py-4 rounded-full border text-white" style={{borderColor:'rgba(255,255,255,.3)',backdropFilter:'blur(8px)'}}><span className="w-8 h-8 rounded-full flex items-center justify-center text-black text-xs" style={{background:PINK}}>▶</span> Watch my work</button></Magnetic>
+     <Link to="/" className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.22em]" style={{color:'rgba(255,255,255,.55)'}}><FiArrowLeft/> DEV MODE</Link>
+    </motion.div>
+   </div>
+   <motion.div style={{y:py}} className="relative mx-auto w-full max-w-[420px]">
+    <motion.div initial={{opacity:0,scale:.92,rotate:4}} animate={{opacity:1,scale:1,rotate:0}} transition={{delay:.7,duration:1.1,ease:EASE}} className="relative">
+     <div aria-hidden className="absolute -inset-5 rounded-[2.4rem]" style={{background:`linear-gradient(140deg,${GOLD}55,${PINK}33,${CYAN}44)`,filter:'blur(28px)'}}/>
+     <img src="/creator/work/hero-studio.jpg" alt="Imran's creator studio" className="relative w-full rounded-[2rem] border object-cover" style={{borderColor:'rgba(255,255,255,.18)'}}/>
+     <div className="absolute -left-5 top-8 px-4 py-3 rounded-2xl border text-white" style={{background:'rgba(0,0,0,.62)',backdropFilter:'blur(12px)',borderColor:'rgba(255,255,255,.16)',animation:'v3float 6s ease-in-out infinite'}}>
+       <div className="font-display font-extrabold text-2xl" style={{color:GOLD}}>14</div><div className="font-mono text-[8px] tracking-[0.25em]">CLIENT PIECES LIVE</div></div>
+     <div className="absolute -right-4 bottom-10 px-4 py-3 rounded-2xl border text-white" style={{background:'rgba(0,0,0,.62)',backdropFilter:'blur(12px)',borderColor:'rgba(255,255,255,.16)',animation:'v3float 7s ease-in-out infinite reverse'}}>
+       <div className="font-display font-extrabold text-2xl" style={{color:PINK}}>3</div><div className="font-mono text-[8px] tracking-[0.25em]">BRANDS FROM ZERO</div></div>
+     <svg viewBox="0 0 120 120" className="absolute -top-9 -right-7 w-24 h-24" style={{animation:'v3spin 14s linear infinite'}} aria-hidden>
+       <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+       <text fill={GOLD} fontSize="10.5" letterSpacing="3.5" fontFamily="monospace"><textPath href="#circ">PRESS PLAY • REAL WORK • PRESS PLAY •</textPath></text>
+       <text x="60" y="66" textAnchor="middle" fill="#fff" fontSize="18">▶</text></svg>
+    </motion.div>
+   </motion.div>
+  </div>
+ </section>);};
+
+const Marquee=({items,big=false,reverse=false})=>(
+ <div className="relative overflow-hidden py-6 border-y" style={{borderColor:'rgba(255,255,255,.09)',background:big?'rgba(246,194,107,.05)':'transparent'}}>
+  <div className="flex whitespace-nowrap" style={{animation:`v3marquee ${big?26:34}s linear infinite ${reverse?'reverse':''}`,width:'max-content'}}>
+   {[0,1].map(k=>(<span key={k} className="flex items-center">{items.map((t,i)=>(
+     <span key={i} className="flex items-center"><span className={`font-display font-extrabold tracking-tight px-6 ${i%2?'v3-outline-w':''}`} style={{fontSize:big?'clamp(2.2rem,5.5vw,4.2rem)':'clamp(1.4rem,3vw,2.2rem)',color:i%2?'transparent':GOLD}}>{t}</span>
+     <span className="w-2.5 h-2.5 rotate-45 shrink-0" style={{background:i%2?PINK:GOLD}}/></span>))}</span>))}
+  </div></div>);
+
+const Filmstrip=({onPlay})=>(
+ <section className="relative py-16 overflow-hidden">
+  <div className="max-w-[1240px] mx-auto px-5 md:px-8 flex items-end justify-between mb-8">
+   <Reveal><p className="font-mono text-[10px] tracking-[0.4em]" style={{color:PINK}}>— THE FILMSTRIP</p>
+   <h2 className="font-display font-extrabold tracking-tight" style={{fontSize:'clamp(2rem,5vw,3.4rem)'}}>Scroll. <span className="v3-gold">Tap. It plays.</span></h2></Reveal>
+   <span className="font-mono text-[10px] tracking-[0.25em] hidden sm:block" style={{color:'rgba(255,255,255,.45)'}}>DRAG / SCROLL →</span></div>
+  <div className="flex gap-5 overflow-x-auto px-5 md:px-[max(2rem,calc((100vw-1240px)/2+2rem))] pb-4 v3-hide-scroll" style={{scrollSnapType:'x mandatory'}}>
+   {WORK.filter(w=>w.video).map((w,i)=>(
+    <motion.button key={w.id} onClick={()=>onPlay(w)} initial={{opacity:0,y:36,rotate:i%2?2:-2}} whileInView={{opacity:1,y:0,rotate:i%2?1.2:-1.2}} viewport={{once:true}} transition={{delay:i*.06,duration:.8,ease:EASE}}
+     className="v3-card group relative shrink-0 w-[220px] sm:w-[260px] text-left rounded-[1.5rem] overflow-hidden border" style={{scrollSnapAlign:'start',borderColor:'rgba(255,255,255,.14)'}} aria-label={`Play ${w.title}`}>
+     <img src={CLIENT_IMAGES[w.img]} alt={w.title} loading="lazy" className="w-full aspect-[9/16] object-cover transition-transform duration-700 group-hover:scale-110"/>
+     <span className="absolute inset-0" style={{background:'linear-gradient(to top,rgba(0,0,0,.9),transparent 55%)'}}/>
+     <span className="absolute top-3 left-3 font-mono text-[8px] font-bold tracking-[0.2em] px-2.5 py-1.5 rounded-full text-black" style={{background:w.accent}}>▶ REEL</span>
+     <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full flex items-center justify-center text-white text-xl border transition-all duration-500 group-hover:scale-125" style={{background:'rgba(255,255,255,.14)',backdropFilter:'blur(10px)',borderColor:'rgba(255,255,255,.4)'}}>▶</span>
+     <span className="absolute inset-x-0 bottom-0 p-4"><span className="block font-mono text-[8px] tracking-[0.28em]" style={{color:w.accent}}>{w.brand.toUpperCase()}</span>
+     <span className="block font-display font-bold text-white text-[15px] leading-snug mt-1">{w.title}</span></span>
+    </motion.button>))}
+  </div></section>);
+
+const Stats=()=>(
+ <section className="relative py-14"><div className="max-w-[1240px] mx-auto px-5 md:px-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+  {STATS.map((s,i)=>(<Reveal key={s.l} delay={i*.08}><div className="v3-card relative rounded-3xl border p-7 overflow-hidden" style={{borderColor:'rgba(255,255,255,.1)',background:'linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01))'}}>
+   <div className="absolute top-0 left-0 right-0 h-[2px]" style={{background:`linear-gradient(90deg,transparent,${[GOLD,PINK,CYAN,'#b7ff4e'][i]},transparent)`}}/>
+   <div className="font-display font-extrabold leading-none v3-gold" style={{fontSize:'clamp(2.8rem,6vw,4.4rem)'}}><Counter to={s.n} s={s.s}/></div>
+   <div className="font-mono text-[9px] tracking-[0.22em] mt-3 uppercase" style={{color:'rgba(255,255,255,.55)'}}>{s.l}</div></div></Reveal>))}
+ </div></section>);
+
+const Brands=()=>{
+ const [open,setOpen]=useState('toolverse');
+ return (<section id="ventures" className="relative py-24 sm:py-32">
+  <div className="max-w-[1240px] mx-auto px-5 md:px-8">
+   <Head num="01" kicker="PROOF OF WORK" title={<>Three brands,<br/><span className="v3-gold">built from zero.</span></>}/>
+   <div className="flex flex-wrap gap-3 mb-8" role="tablist" aria-label="Three brands">
+    {VENTURES.map(v=>(<button key={v.id} role="tab" aria-selected={open===v.id} onClick={()=>setOpen(open===v.id?null:v.id)}
+      className="font-mono text-[11px] tracking-[0.18em] px-6 py-3.5 rounded-full border transition-all duration-300"
+      style={open===v.id?{background:v.accent,color:'#000',fontWeight:800,borderColor:v.accent,boxShadow:`0 14px 44px -10px ${v.accent}`}:{color:'rgba(255,255,255,.65)',borderColor:'rgba(255,255,255,.18)'}}>
+      {v.name.toUpperCase()} {open===v.id?'−':'+'}</button>))}</div>
+   <AnimatePresence mode="wait">{VENTURES.filter(v=>v.id===open).map(v=>(
+    <motion.div key={v.id} initial={{opacity:0,y:34,scale:.98}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:-18}} transition={{duration:.55,ease:EASE}}
+     className="relative rounded-[2rem] border p-8 sm:p-12 overflow-hidden" style={{borderColor:`${v.accent}55`,background:`radial-gradient(700px 380px at 85% 0%,${v.accent}22,transparent 60%),rgba(255,255,255,.03)`}}>
+     <span aria-hidden className="v3-outline absolute -right-3 -top-8 font-display font-extrabold select-none pointer-events-none" style={{fontSize:'clamp(5rem,13vw,10rem)',opacity:.35}}>{v.monogram}</span>
+     <div className="relative grid md:grid-cols-[auto_1fr] gap-8 items-start">
+      <img src={v.logo} alt={`${v.name} logo`} className="w-24 h-24 rounded-3xl object-contain p-3 border" style={{background:'rgba(0,0,0,.5)',borderColor:'rgba(255,255,255,.16)'}}/>
+      <div><p className="font-mono text-[9px] tracking-[0.35em]" style={{color:v.accent}}>{v.tag}</p>
+       <h3 className="font-display font-extrabold tracking-tight mt-2" style={{fontSize:'clamp(2.2rem,5.5vw,3.8rem)'}}>{v.name}</h3>
+       <p className="mt-4 max-w-[640px] leading-relaxed" style={{color:'rgba(255,255,255,.68)'}}>{v.desc}</p>
+       <div className="flex flex-wrap gap-2 mt-6">{v.metrics.map(m=>(<span key={m} className="font-mono text-[10px] px-3 py-2 rounded-full border" style={{borderColor:'rgba(255,255,255,.16)',color:'rgba(255,255,255,.75)'}}>{m}</span>))}</div>
+       <div className="flex flex-wrap gap-x-7 gap-y-3 mt-7">{v.links.map(l=>(
+        <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-mono text-[11px] hover:underline" style={{color:v.accent}}><l.icon size={14}/>{l.label}<FiArrowUpRight size={11}/></a>))}</div>
+      </div></div>
+    </motion.div>))}</AnimatePresence>
+   {!open&&<p style={{color:'rgba(255,255,255,.55)'}}>Tap a brand tab to open it.</p>}
+  </div></section>);};
+
+const Experience=()=>(
+ <section id="experience" className="relative py-24 sm:py-32 border-t" style={{borderColor:'rgba(255,255,255,.08)'}}>
+  <div className="max-w-[1240px] mx-auto px-5 md:px-8">
+   <Head num="02" kicker="EXPERIENCE · TIMELINE" title={<>Currently editing<br/><span className="v3-gold">for real clients.</span></>}/>
+   <div className="relative pl-8 sm:pl-14">
+    <motion.div initial={{scaleY:0}} whileInView={{scaleY:1}} viewport={{once:true}} transition={{duration:1.4,ease:EASE}} className="absolute left-[7px] sm:left-[13px] top-2 bottom-2 w-[3px] origin-top rounded-full" style={{background:`linear-gradient(${PINK},${GOLD},${CYAN})`}}/>
+    {[
+     {d:'9 DEC 2026 — PRESENT',t:'AI Video Editor · VBF Studios',href:'https://vbfstudios.com/',c:GOLD,body:'AI reels, promo videos, thumbnails, carousels and social content for client brands — concept and storyboard to final render, captions and publish-ready files.',chips:['Event Hub','FinkiBaat','FinMind','Robus India','Trail-A-Thon']},
+     {d:'NOV 2026 — PRESENT',t:'Founder · ToolVerse / Aurelian Canvas / Pipsio Kids',c:PINK,body:'Three brands built from zero and run daily by automation engines I coded — content calendars, AI pipelines, multi-platform publishing.',chips:['57+ AI tools','16K art label','3D kids universe']},
+     {d:'AUG — NOV 2025',t:'AI Full Stack Developer · MyVirtualMate, Melbourne (Remote)',c:CYAN,body:'Built and shipped web products with AI-assisted development, plus social media content for client projects.',chips:['Remote · Australia','Lovable · Cursor · n8n']},
+    ].map((j,i)=>(
+     <Reveal key={j.t} delay={i*.1}><div className="relative pb-12 last:pb-0">
+      <span className="absolute -left-8 sm:-left-14 top-2 w-[17px] h-[17px] sm:w-[29px] sm:h-[29px] rounded-full border-4" style={{background:j.c,borderColor:'#05060a',boxShadow:`0 0 26px ${j.c}`}}/>
+      <p className="font-mono text-[10px] tracking-[0.32em]" style={{color:j.c}}>{j.d}</p>
+      <h3 className="font-display font-extrabold tracking-tight mt-2" style={{fontSize:'clamp(1.7rem,4vw,2.7rem)'}}>
+       {j.href?<a href={j.href} target="_blank" rel="noreferrer" className="hover:underline">{j.t} <FiArrowUpRight className="inline" size={22}/></a>:j.t}</h3>
+      <p className="mt-3 max-w-[700px] leading-relaxed" style={{color:'rgba(255,255,255,.65)'}}>{j.body}</p>
+      <div className="flex flex-wrap gap-2 mt-5">{j.chips.map(c=>(<span key={c} className="font-mono text-[10px] px-3 py-2 rounded-full border" style={{borderColor:'rgba(255,255,255,.16)',color:'rgba(255,255,255,.75)'}}>{c}</span>))}</div>
+     </div></Reveal>))}
+   </div></div></section>);
+
+const ClientWork=({onPlay})=>{
+ const [brand,setBrand]=useState('All Work');const [type,setType]=useState('All');
+ const shown=WORK.filter(w=>(brand==='All Work'||w.brand===brand)&&(type==='All'||w.type===type));
+ const pill=(active)=>({fontFamily:'monospace',fontSize:10,letterSpacing:'.16em',padding:'10px 18px',borderRadius:999,border:'1px solid',transition:'all .3s',
+   ...(active?{background:GOLD,color:'#000',fontWeight:800,borderColor:GOLD,boxShadow:'0 12px 38px -10px rgba(246,194,107,.7)'}:{color:'rgba(255,255,255,.6)',borderColor:'rgba(255,255,255,.18)'})});
+ return (<section id="client-work" className="relative py-24 sm:py-32 border-t overflow-hidden" style={{borderColor:'rgba(255,255,255,.08)'}}>
+  <div aria-hidden className="absolute rounded-full pointer-events-none" style={{width:640,height:640,top:-220,left:'12%',background:'radial-gradient(circle,rgba(255,78,205,.12),transparent 65%)',filter:'blur(40px)'}}/>
+  <div className="relative max-w-[1240px] mx-auto px-5 md:px-8">
+   <Head num="03" kicker="CLIENT WORK · PRESS PLAY" title={<>Real work. Real brands.<br/><span className="v3-gold">Press play &amp; watch.</span></>}/>
+   <div className="flex flex-wrap gap-2.5 mb-3">{WORK_BRANDS.map(b=>(<button key={b} onClick={()=>setBrand(b)} style={pill(brand===b)}>{b.toUpperCase()}</button>))}</div>
+   <div className="flex flex-wrap gap-2.5 mb-12 items-center">{WORK_TYPES.map(t=>(<button key={t} onClick={()=>setType(t)} style={pill(type===t)}>{t==='All'?'ALL FORMATS':`${TYPE_STYLE[t][0]}S`}</button>))}
+    <span className="font-mono text-[10px] tracking-[0.25em]" style={{color:'rgba(255,255,255,.45)'}}>{shown.length} PIECES</span></div>
+   <motion.div layout className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
+    <AnimatePresence mode="popLayout">{shown.map((w,i)=>(
+     <motion.button layout key={w.id} initial={{opacity:0,scale:.92,y:26}} animate={{opacity:1,scale:1,y:0}} exit={{opacity:0,scale:.92}} transition={{duration:.5,delay:(i%8)*.05,ease:EASE}}
+      onClick={()=>onPlay(w)} className="v3-card group relative text-left overflow-hidden rounded-[1.6rem] border" style={{borderColor:'rgba(255,255,255,.13)'}} aria-label={`Open ${w.title}`}>
+      <img src={CLIENT_IMAGES[w.img]} alt={`${w.brand} — ${w.title}`} loading="lazy" className="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-110"/>
+      <span className="absolute inset-0" style={{background:'linear-gradient(to top,rgba(0,0,0,.92),transparent 55%)'}}/>
+      <span className="absolute top-3 left-3 font-mono text-[8.5px] font-bold tracking-[0.2em] px-2.5 py-1.5 rounded-full text-black" style={{background:TYPE_STYLE[w.type][1]}}>{TYPE_STYLE[w.type][0]}</span>
+      {w.video&&<span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full flex items-center justify-center text-white text-xl border transition-all duration-500 group-hover:scale-125" style={{background:'rgba(255,255,255,.14)',backdropFilter:'blur(10px)',borderColor:'rgba(255,255,255,.4)'}}>▶</span>}
+      {w.slides&&<span className="absolute top-3 right-3 font-mono text-[9px] px-2 py-1 rounded-md text-white" style={{background:'rgba(0,0,0,.65)'}}>1/{w.slides.length}</span>}
+      <span className="absolute inset-x-0 bottom-0 p-4"><span className="block font-mono text-[8.5px] tracking-[0.28em]" style={{color:w.accent}}>{w.brand.toUpperCase()}</span>
+       <span className="block font-display font-bold text-[14px] leading-snug text-white mt-1">{w.title}</span>
+       <span className="block font-mono text-[9px] tracking-[0.2em] mt-1.5" style={{color:'rgba(255,255,255,.55)'}}>{w.video?'TAP TO PLAY':w.slides?'TAP TO SWIPE':'TAP TO VIEW'}</span></span>
+     </motion.button>))}</AnimatePresence>
+   </motion.div>
+   {shown.length===0&&<p className="text-center py-12" style={{color:'rgba(255,255,255,.55)'}}>No pieces in this combination yet — try another filter.</p>}
+  </div></section>);};
+
+const Services=()=>(
+ <section className="relative py-24 sm:py-32 border-t" style={{borderColor:'rgba(255,255,255,.08)'}}>
+  <div className="max-w-[1240px] mx-auto px-5 md:px-8">
+   <Head num="04" kicker="HIRE ME FOR" title={<>What I can run<br/><span className="v3-gold">for your brand.</span></>}/>
+   <div className="grid md:grid-cols-3 gap-5">{SERVICES.map((s,i)=>(
+    <Reveal key={s.t} delay={i*.1}><div className="v3-card relative h-full rounded-[1.8rem] border p-8 overflow-hidden" style={{borderColor:'rgba(255,255,255,.11)',background:'linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.01))'}}>
+     <span aria-hidden className="v3-outline absolute -right-2 -top-6 font-display font-extrabold select-none" style={{fontSize:'6rem',opacity:.4}}>0{i+1}</span>
+     <h3 className="relative font-display font-extrabold text-2xl tracking-tight">{s.t}</h3>
+     <p className="relative mt-3 text-sm leading-relaxed" style={{color:'rgba(255,255,255,.62)'}}>{s.d}</p>
+     <ul className="relative mt-6 flex flex-col gap-2.5">{s.items.map(it=>(
+      <li key={it} className="flex gap-2.5 text-[13px]" style={{color:'rgba(255,255,255,.72)'}}><FiCheck className="mt-0.5 shrink-0" style={{color:'#b7ff4e'}}/>{it}</li>))}</ul>
+    </div></Reveal>))}</div>
+  </div></section>);
+
+const Hire=()=>(
+ <section className="relative py-28 sm:py-40 border-t overflow-hidden text-center" style={{borderColor:'rgba(255,255,255,.08)'}}>
+  <div aria-hidden className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none" style={{width:820,height:820,background:'radial-gradient(circle,rgba(246,194,107,.16),transparent 62%)',filter:'blur(30px)'}}/>
+  <div className="relative max-w-[960px] mx-auto px-5">
+   <Reveal><p className="font-mono text-[10px] tracking-[0.45em]" style={{color:GOLD}}>— READY WHEN YOU ARE</p>
+   <h2 className="font-display font-extrabold tracking-tight leading-[0.92] mt-6" style={{fontSize:'clamp(2.9rem,8.5vw,6.4rem)'}}>LET'S MAKE YOUR<br/>BRAND <span className="v3-gold">IMPOSSIBLE</span><br/>TO IGNORE.</h2>
+   <p className="mt-7 max-w-[540px] mx-auto leading-relaxed" style={{color:'rgba(255,255,255,.65)'}}>AI video, content creation or social media management — tell me what you're building, and I'll show you the engine that runs it.</p>
+   <div className="mt-11 flex flex-wrap justify-center gap-4">
+    <Magnetic><a href="mailto:imranaha310@gmail.com?subject=Hiring%20—%20AI%20Video%20/%20Content%20/%20Social%20Media" className="inline-flex items-center gap-2.5 font-bold text-sm px-9 py-4.5 rounded-full text-black py-4" style={{background:`linear-gradient(100deg,${GOLD},#ffe2ae)`,boxShadow:'0 22px 60px -14px rgba(246,194,107,.75)'}}><FiMail/> imranaha310@gmail.com</a></Magnetic>
+    <Magnetic><a href="/Imran_Ahmad_Creator_Resume.pdf" download="Imran-Ahmad-Creator-Resume.pdf" className="inline-flex items-center gap-2.5 font-semibold text-sm px-8 py-4 rounded-full border text-white" style={{borderColor:'rgba(255,255,255,.3)'}}><FiDownload/> Creator Resume</a></Magnetic>
+   </div>
+   <div className="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-3">
+    {[{icon:FiInstagram,label:'AURELIAN CANVAS',href:'https://www.instagram.com/aureliancanvas/'},{icon:FiYoutube,label:'PIPSIO KIDS',href:'https://www.youtube.com/@pipsiokidsofficial'},{icon:FiGlobe,label:'TOOLVERSE',href:'https://toolverse-official.vercel.app/'},{icon:FaPinterestP,label:'PINTEREST',href:'https://in.pinterest.com/AurelianCanvas/'}].map(l=>(
+     <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] hover:underline" style={{color:'rgba(255,255,255,.6)'}}><l.icon size={14}/>{l.label}</a>))}
+   </div></Reveal>
+  </div></section>);
+
+const CreatorMode=()=>{
+ const [open,setOpen]=useState(null);
+ return (<div className="relative overflow-x-clip" style={{background:'#05060a',color:'#fff'}}>
+  <style>{css}</style><Progress/><CursorGlow/>
+  <div aria-hidden className="fixed inset-[-50%] z-[2] pointer-events-none opacity-[0.05]" style={{backgroundImage:'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence baseFrequency=%270.9%27 numOctaves=%272%27/%3E%3C/filter%3E%3Crect width=%27160%27 height=%27160%27 filter=%27url(%23n)%27 opacity=%270.6%27/%3E%3C/svg%3E")',animation:'v3grain 9s steps(6) infinite'}}/>
+  <Hero onPlay={setOpen}/>
+  <Marquee big items={['AI VIDEO','REELS THAT STOP THUMBS','BRAND BUILDING','AUTOMATION ENGINES','3D ANIMATION','CONTENT SYSTEMS']}/>
+  <Stats/>
+  <Filmstrip onPlay={setOpen}/>
+  <Brands/>
+  <Marquee reverse items={['EVENT HUB','FINKIBAAT','FINMIND','ROBUS INDIA','TRAIL-A-THON','CHATSPARK','VBF STUDIOS']}/>
+  <Experience/>
+  <ClientWork onPlay={setOpen}/>
+  <Services/>
+  <Hire/>
+  <AnimatePresence>{open&&<WorkLightbox item={open} onClose={()=>setOpen(null)}/>}</AnimatePresence>
+ </div>);};
 
 export default CreatorMode;
