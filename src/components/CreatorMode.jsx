@@ -236,21 +236,21 @@ const WorkLightbox = ({ item, onClose }) => {
   return (
     <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} className="fixed inset-0 z-[90] bg-black/92 backdrop-blur-xl flex items-center justify-center p-4" onClick={onClose}>
       <motion.div initial={{scale:0.92,y:24}} animate={{scale:1,y:0}} exit={{scale:0.95,y:12}} transition={{duration:0.45,ease:EASE}}
-        className="relative w-full max-w-[420px]" onClick={(e)=>e.stopPropagation()}>
+        className="relative w-full" style={{maxWidth:item.video?'min(420px,calc(76svh * 9 / 16),92vw)':'min(520px,92vw)'}} onClick={(e)=>e.stopPropagation()}>
         <div className="absolute -inset-4 rounded-[2rem] blur-3xl opacity-30 pointer-events-none" style={{background:item.accent}} />
         <div className="relative rounded-[1.6rem] overflow-hidden border border-white/15 bg-black shadow-2xl">
           {item.video ? (
-            src ? <video src={src} poster={CLIENT_IMAGES[item.img]} controls autoPlay playsInline className="w-full aspect-[9/16] object-cover bg-black" />
-            : <div className="relative"><img src={CLIENT_IMAGES[item.img]} alt={item.title} className="w-full aspect-[9/16] object-cover opacity-70" />
+            src ? <video src={src} poster={CLIENT_IMAGES[item.img]} controls autoPlay playsInline preload="metadata" className="block w-full h-auto max-h-[76svh] object-contain bg-black" />
+            : <div className="relative"><img src={CLIENT_IMAGES[item.img]} alt={item.title} className="block w-full h-auto max-h-[76svh] object-contain opacity-70" />
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-white"><span className="w-14 h-14 rounded-full border-2 border-white/30 border-t-white animate-spin" /><span className="font-mono text-[10px] tracking-[0.3em]">LOADING REEL…</span></div></div>
           ) : item.slides ? (
             <div className="relative">
-              <img src={CLIENT_IMAGES[item.slides[slide]]} alt={`${item.title} slide ${slide+1}`} className="w-full aspect-[4/5] object-cover" />
+              <img src={CLIENT_IMAGES[item.slides[slide]]} alt={`${item.title} slide ${slide+1}`} className="block w-full h-auto max-h-[76svh] object-contain bg-black" />
               <button aria-label="Previous slide" onClick={()=>setSlide((slide-1+item.slides.length)%item.slides.length)} className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 backdrop-blur text-white text-lg hover:bg-black/85">‹</button>
               <button aria-label="Next slide" onClick={()=>setSlide((slide+1)%item.slides.length)} className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 backdrop-blur text-white text-lg hover:bg-black/85">›</button>
               <div className="absolute bottom-3 inset-x-0 flex justify-center gap-1.5">{item.slides.map((s,i)=>(<span key={s} className={`h-1.5 rounded-full transition-all ${i===slide?'w-6 bg-white':'w-1.5 bg-white/40'}`} />))}</div>
             </div>
-          ) : <img src={CLIENT_IMAGES[item.img]} alt={item.title} className="w-full aspect-[4/5] object-cover" />}
+          ) : <img src={CLIENT_IMAGES[item.img]} alt={item.title} className="block w-full h-auto max-h-[76svh] object-contain bg-black" />}
         </div>
         <div className="relative mt-4 flex items-start justify-between gap-3">
           <div>
@@ -369,19 +369,19 @@ const Horizontal=({onPlay})=>{
  const bar=useSpring(scrollYProgress,{stiffness:90,damping:22});
  const reels=WORK.filter(w=>w.video);
  return (<section ref={ref} className="relative" style={{height:'340vh'}}>
-  <div className="sticky top-0 min-h-[100svh] overflow-x-clip overflow-y-visible flex flex-col justify-center py-16 sm:py-20">
+  <div className="sticky top-0 h-[100svh] overflow-hidden flex flex-col justify-center py-8 sm:py-10">
    <div aria-hidden className="absolute rounded-full pointer-events-none" style={{width:680,height:680,top:-260,right:-140,background:'radial-gradient(circle,rgba(255,106,0,.16),transparent 65%)',filter:'blur(44px)'}}/>
-   <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8 w-full flex items-end justify-between gap-4 mb-5 sm:mb-7 pt-4">
-    <div><p className="font-mono text-[10px] tracking-[0.42em] mb-3" style={{color:PINK}}>THE FILMSTRIP // 17 REELS</p>
-     <h2 className="font-display font-extrabold" style={{fontSize:'clamp(1.55rem,3.6vw,2.6rem)',lineHeight:1.18,paddingTop:'0.12em',overflow:'visible'}}>
+   <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8 w-full flex items-end justify-between gap-4 mb-4 sm:mb-5">
+    <div><p className="font-mono text-[10px] tracking-[0.42em] mb-2" style={{color:PINK}}>THE FILMSTRIP // 17 REELS</p>
+     <h2 className="font-display font-extrabold" style={{fontSize:'clamp(1.35rem,min(3.6vw,5.2svh),2.6rem)',lineHeight:1.15,overflow:'visible'}}>
       Keep scrolling.<br/><span className="v4-fire">Tap. It plays.</span></h2></div>
     <span className="font-mono text-[10px] tracking-[0.25em] hidden sm:block shrink-0" style={{color:'rgba(255,255,255,.45)'}}>SCROLL →</span></div>
    <motion.div style={{x}} className="relative flex gap-4 sm:gap-6 px-5 sm:px-8 w-max">
     {reels.map((w,i)=>(
      <button key={w.id} onClick={()=>onPlay(w)} aria-label={`Play ${w.title}`}
       className="v4-card group relative shrink-0 text-left rounded-[1.6rem] overflow-hidden border"
-      style={{width:'clamp(165px,min(58vw,34vh),250px)',borderColor:'rgba(255,255,255,.15)',transform:`rotate(${i%2?1.1:-1.1}deg)`}}>
-      <img src={CLIENT_IMAGES[w.img]} alt={w.title} loading="lazy" className="w-full aspect-[9/16] object-cover transition-transform duration-700 group-hover:scale-110"/>
+      style={{width:'clamp(150px,min(56vw,31svh),250px)',borderColor:'rgba(255,255,255,.15)',transform:`rotate(${i%2?1.1:-1.1}deg)`}}>
+      <img src={CLIENT_IMAGES[w.img]} alt={w.title} loading="lazy" className="block w-full h-auto aspect-[9/16] object-contain bg-black transition-transform duration-700 group-hover:scale-105"/>
       <span className="absolute inset-0" style={{background:'linear-gradient(to top,rgba(0,0,0,.92),transparent 55%)'}}/>
       <span className="absolute top-3 left-3 font-mono text-[8px] font-bold tracking-[0.2em] px-2.5 py-1.5 rounded-full text-black" style={{background:w.accent}}>▶ REEL</span>
       <span className="absolute top-3 right-3 font-mono text-[9px] text-white/70">0{i+1}</span>
@@ -392,7 +392,7 @@ const Horizontal=({onPlay})=>{
      </button>))}
     <div className="shrink-0 flex items-center px-4"><p className="font-display font-extrabold v4-outline-w leading-[0.95]" style={{fontSize:'clamp(1.9rem,4.5vw,3.4rem)',lineHeight:1.1}}>MORE<br/>BELOW ↓</p></div>
    </motion.div>
-   <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8 w-full mt-6 sm:mt-8">
+   <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8 w-full mt-4 sm:mt-5">
     <div className="h-[3px] rounded-full overflow-hidden" style={{background:'rgba(255,255,255,.12)'}}>
      <motion.div className="h-full origin-left rounded-full" style={{scaleX:bar,background:`linear-gradient(90deg,${ORANGE},${PINK})`}}/></div></div>
   </div></section>);};
@@ -404,7 +404,7 @@ const Brands=()=>{
   return ()=>clearInterval(id);},[paused,open]);
  return (<section id="ventures" className="relative py-20 sm:py-28" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)}>
   <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-   <Head num="01" kicker="PROOF OF WORK" title={<><Letters text="Three brands,"/><br/><span className="v4-fire"><Letters text="built from zero." delay={.25}/></span></>}/>
+   <Head num="02" kicker="PROOF OF WORK" title={<><Letters text="Three brands,"/><br/><span className="v4-fire"><Letters text="built from zero." delay={.25}/></span></>}/>
    <div className="flex flex-wrap gap-3 mb-8" role="tablist" aria-label="Three brands">
     {VENTURES.map(v=>(<button key={v.id} role="tab" aria-selected={open===v.id} onClick={()=>setOpen(open===v.id?null:v.id)}
       className="relative overflow-hidden font-mono text-[11px] tracking-[0.18em] px-6 py-3.5 rounded-full border transition-all duration-300"
@@ -435,7 +435,7 @@ const Experience=()=>(
  <section id="experience" className="relative py-20 sm:py-28 border-t overflow-hidden" style={{borderColor:'rgba(255,255,255,.08)'}}>
   <div aria-hidden className="absolute rounded-full pointer-events-none" style={{width:620,height:620,bottom:-300,right:-160,background:'radial-gradient(circle,rgba(255,106,0,.13),transparent 65%)',filter:'blur(44px)'}}/>
   <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8">
-   <Head num="02" kicker="EXPERIENCE · TIMELINE" title={<><Letters text="Currently editing"/><br/><span className="v4-fire"><Letters text="for real clients." delay={.3}/></span></>}/>
+   <Head num="03" kicker="EXPERIENCE · TIMELINE" title={<><Letters text="Currently editing"/><br/><span className="v4-fire"><Letters text="for real clients." delay={.3}/></span></>}/>
    <div className="relative pl-8 sm:pl-14">
     <motion.div initial={{scaleY:0}} whileInView={{scaleY:1}} viewport={{once:true}} transition={{duration:1.5,ease:EASE}}
       className="absolute left-[7px] sm:left-[13px] top-2 bottom-2 w-[3px] origin-top rounded-full" style={{background:`linear-gradient(${ORANGE},${PINK},${CYAN})`}}/>
@@ -462,15 +462,15 @@ const ClientWork=({onPlay})=>{
  return (<section id="client-work" className="relative py-20 sm:py-28 border-t overflow-hidden" style={{borderColor:'rgba(255,255,255,.08)'}}>
   <FluidCanvas className="absolute inset-0 w-full h-full pointer-events-none opacity-40"/>
   <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8">
-   <Head num="03" kicker="CLIENT WORK · PRESS PLAY" title={<><Letters text="Real work. Real brands."/><br/><span className="v4-fire"><Letters text="Press play & watch." delay={.4}/></span></>}/>
+   <Head num="01" kicker="CLIENT WORK · PRESS PLAY" title={<><Letters text="Real work. Real brands."/><br/><span className="v4-fire"><Letters text="Press play & watch." delay={.4}/></span></>}/>
    <div className="flex flex-wrap gap-2.5 mb-3">{WORK_BRANDS.map(b=>(<button key={b} onClick={()=>setBrand(b)} style={pill(brand===b)}>{b.toUpperCase()}</button>))}</div>
    <div className="flex flex-wrap gap-2.5 mb-11 items-center">{WORK_TYPES.map(t=>(<button key={t} onClick={()=>setType(t)} style={pill(type===t)}>{t==='All'?'ALL FORMATS':`${TYPE_STYLE[t][0]}S`}</button>))}
     <span className="font-mono text-[10px] tracking-[0.25em]" style={{color:'rgba(255,255,255,.45)'}}>{shown.length} PIECES</span></div>
-   <motion.div layout className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-6">
+   <motion.div layout className="columns-2 md:columns-3 xl:columns-4 gap-3.5 sm:gap-6">
     <AnimatePresence mode="popLayout">{shown.map((w,i)=>(
      <motion.button layout key={w.id} initial={{opacity:0,scale:.9,y:28,rotate:i%2?1.5:-1.5}} animate={{opacity:1,scale:1,y:0,rotate:0}} exit={{opacity:0,scale:.9}} transition={{duration:.55,delay:(i%8)*.05,ease:EASE}}
-      onClick={()=>onPlay(w)} className="v4-card group relative text-left overflow-hidden rounded-[1.5rem] sm:rounded-[1.7rem] border" style={{borderColor:'rgba(255,255,255,.13)'}} aria-label={`Open ${w.title}`}>
-      <img src={CLIENT_IMAGES[w.img]} alt={`${w.brand} — ${w.title}`} loading="lazy" className="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-110"/>
+      onClick={()=>onPlay(w)} className="v4-card group relative block w-full mb-3.5 sm:mb-6 break-inside-avoid text-left overflow-hidden rounded-[1.5rem] sm:rounded-[1.7rem] border" style={{borderColor:'rgba(255,255,255,.13)'}} aria-label={`Open ${w.title}`}>
+      <img src={CLIENT_IMAGES[w.img]} alt={`${w.brand} — ${w.title}`} loading="lazy" className="block w-full h-auto object-contain bg-black transition-transform duration-700 group-hover:scale-[1.03]"/>
       <span className="absolute inset-0" style={{background:'linear-gradient(to top,rgba(0,0,0,.92),transparent 55%)'}}/>
       <span className="absolute top-3 left-3 font-mono text-[8.5px] font-bold tracking-[0.2em] px-2.5 py-1.5 rounded-full text-black" style={{background:TYPE_STYLE[w.type][1]}}>{TYPE_STYLE[w.type][0]}</span>
       {w.video&&<span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center text-white border transition-all duration-500 group-hover:scale-125"
@@ -572,11 +572,11 @@ const CreatorMode=()=>{
   <Hero onPlay={setOpen} entered={entered}/>
   <Marquee big items={['AI VIDEO','REELS THAT STOP THUMBS','BRAND BUILDING','AUTOMATION ENGINES','3D ANIMATION','CONTENT SYSTEMS']}/>
   <Stats/>
+  <ClientWork onPlay={setOpen}/>
   <Horizontal onPlay={setOpen}/>
   <Brands/>
   <Marquee reverse items={['EVENT HUB','FINKIBAAT','FINMIND','ROBUS INDIA','TRAIL-A-THON','CHATSPARK','VBF STUDIOS']}/>
   <Experience/>
-  <ClientWork onPlay={setOpen}/>
   <Services/>
   <Process/>
   <Hire/>
