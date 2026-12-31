@@ -250,7 +250,7 @@ const WorkLightbox = ({ item, onClose }) => {
   return (
     <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} className="fixed inset-0 z-[90] bg-black/92 backdrop-blur-xl flex items-center justify-center p-4" onClick={onClose}>
       <motion.div initial={{scale:0.92,y:24}} animate={{scale:1,y:0}} exit={{scale:0.95,y:12}} transition={{duration:0.45,ease:EASE}}
-        className="relative w-full" style={{maxWidth:item.video?'min(420px,calc(76svh * 9 / 16),92vw)':'min(520px,92vw)'}} onClick={(e)=>e.stopPropagation()}>
+        className="relative w-full max-h-[94svh] overflow-y-auto v4-hide-scroll px-1 py-1" style={{maxWidth:item.video?'min(420px,calc(76svh * 9 / 16),92vw)':'min(560px,calc(82svh * 4 / 5),92vw)'}} onClick={(e)=>e.stopPropagation()}>
         <div className="absolute -inset-4 rounded-[2rem] blur-3xl opacity-30 pointer-events-none" style={{background:item.accent}} />
         <div className="relative rounded-[1.6rem] overflow-hidden border border-white/15 bg-black shadow-2xl">
           {item.video ? (
@@ -259,12 +259,12 @@ const WorkLightbox = ({ item, onClose }) => {
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-white"><span className="w-14 h-14 rounded-full border-2 border-white/30 border-t-white animate-spin" /><span className="font-mono text-[10px] tracking-[0.3em]">LOADING REEL…</span></div></div>
           ) : item.slides ? (
             <div className="relative">
-              <img src={CLIENT_IMAGES[item.slides[slide]]} alt={`${item.title} slide ${slide+1}`} className="block w-full h-auto max-h-[76svh] object-contain bg-black" />
+              <img src={CLIENT_IMAGES[item.slides[slide]]} alt={`${item.title} slide ${slide+1}`} className="block w-full h-auto max-h-[82svh] object-contain bg-black" />
               <button aria-label="Previous slide" onClick={()=>setSlide((slide-1+item.slides.length)%item.slides.length)} className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 backdrop-blur text-white text-lg hover:bg-black/85">‹</button>
               <button aria-label="Next slide" onClick={()=>setSlide((slide+1)%item.slides.length)} className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 backdrop-blur text-white text-lg hover:bg-black/85">›</button>
               <div className="absolute bottom-3 inset-x-0 flex justify-center gap-1.5">{item.slides.map((s,i)=>(<span key={s} className={`h-1.5 rounded-full transition-all ${i===slide?'w-6 bg-white':'w-1.5 bg-white/40'}`} />))}</div>
             </div>
-          ) : <img src={CLIENT_IMAGES[item.img]} alt={item.title} className="block w-full h-auto max-h-[76svh] object-contain bg-black" />}
+          ) : <img src={CLIENT_IMAGES[item.img]} alt={item.title} className="block w-full h-auto max-h-[82svh] object-contain bg-black" />}
         </div>
         <div className="relative mt-4 flex items-start justify-between gap-3">
           <div>
@@ -273,7 +273,7 @@ const WorkLightbox = ({ item, onClose }) => {
           </div>
           <a href={item.href} target="_blank" rel="noreferrer" className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[10px] tracking-widest text-white/80 border border-white/25 rounded-lg px-3 py-2 hover:bg-white/10"><FiInstagram size={12}/> VIEW</a>
         </div>
-        <button aria-label="Close" onClick={onClose} className="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-white text-black font-bold shadow-xl hover:rotate-90 transition-transform duration-300">✕</button>
+        <button aria-label="Close" onClick={onClose} className="absolute top-2 right-2 z-20 w-10 h-10 rounded-full bg-white text-black font-bold shadow-xl hover:rotate-90 transition-transform duration-300">✕</button>
       </motion.div>
     </motion.div>
   );
@@ -315,7 +315,7 @@ const Hero=({onPlay,entered})=>{
   {chip('▶ REELS','TAP · IT PLAYS',PINK,{x:l1x,y:l1y,right:'7%',top:'21%'},'v4float 6s ease-in-out infinite')}
   {chip('AI VIDEO','3D · MOTION · VOICE',ORANGE,{x:l2x,y:l2y,right:'15%',bottom:'24%'},'v4float 7s ease-in-out infinite reverse')}
   {chip('33 PIECES','REAL CLIENT WORK',CYAN,{x:l1x,y:l2y,right:'4%',bottom:'44%'},'v4float 8s ease-in-out infinite')}
-  <motion.div style={{opacity:fade}} className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 w-full pt-28 pb-24">
+  <motion.div style={{opacity:fade}} className="relative z-10 max-w-[1680px] 2xl:max-w-[1760px] mx-auto px-5 sm:px-8 lg:px-12 2xl:px-16 w-full pt-28 pb-24">
    <motion.div initial={{opacity:0,y:16}} animate={entered?{opacity:1,y:0}:{}} transition={{delay:.15}}
      className="inline-flex items-center gap-3 font-mono text-[9px] sm:text-[10px] tracking-[0.3em] border rounded-full px-4 py-2 mb-7"
      style={{borderColor:'rgba(255,106,0,.55)',color:ORANGE,background:'rgba(0,0,0,.4)',backdropFilter:'blur(8px)'}}>
@@ -367,7 +367,7 @@ const Marquee=({items,big=false,reverse=false})=>(
   </div></div>);
 
 const Stats=()=>(
- <section className="relative py-12 sm:py-16"><div className="max-w-[1280px] mx-auto px-5 sm:px-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+ <section className="relative py-12 sm:py-16"><div className="max-w-[1680px] 2xl:max-w-[1760px] mx-auto px-5 sm:px-8 lg:px-12 2xl:px-16 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
   {STATS.map((s,i)=>(<Reveal key={s.l} delay={i*.08}><div className="v4-card relative rounded-3xl border p-6 sm:p-7 overflow-hidden h-full"
     style={{borderColor:'rgba(255,255,255,.1)',background:'linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01))'}}>
    <div className="absolute top-0 left-0 right-0 h-[2px]" style={{background:`linear-gradient(90deg,transparent,${[ORANGE,PINK,CYAN,'#b7ff4e'][i]},transparent)`}}/>
@@ -385,7 +385,7 @@ const Horizontal=({onPlay})=>{
  return (<section ref={ref} className="relative" style={{height:'340vh'}}>
   <div className="sticky top-0 h-[100svh] overflow-hidden flex flex-col justify-center py-8 sm:py-10">
    <div aria-hidden className="absolute rounded-full pointer-events-none" style={{width:680,height:680,top:-260,right:-140,background:'radial-gradient(circle,rgba(255,106,0,.16),transparent 65%)',filter:'blur(44px)'}}/>
-   <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8 w-full flex items-end justify-between gap-4 mb-4 sm:mb-5">
+   <div className="relative max-w-[1680px] 2xl:max-w-[1760px] mx-auto px-5 sm:px-8 lg:px-12 2xl:px-16 w-full flex items-end justify-between gap-4 mb-4 sm:mb-5">
     <div><p className="font-mono text-[10px] tracking-[0.42em] mb-2" style={{color:PINK}}>THE FILMSTRIP // 20 REELS</p>
      <h2 className="font-display font-extrabold" style={{fontSize:'clamp(1.35rem,min(3.6vw,5.2svh),2.6rem)',lineHeight:1.15,overflow:'visible'}}>
       Keep scrolling.<br/><span className="v4-fire">Tap. It plays.</span></h2></div>
@@ -406,7 +406,7 @@ const Horizontal=({onPlay})=>{
      </button>))}
     <div className="shrink-0 flex items-center px-4"><p className="font-display font-extrabold v4-outline-w leading-[0.95]" style={{fontSize:'clamp(1.9rem,4.5vw,3.4rem)',lineHeight:1.1}}>MORE<br/>BELOW ↓</p></div>
    </motion.div>
-   <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8 w-full mt-4 sm:mt-5">
+   <div className="relative max-w-[1680px] 2xl:max-w-[1760px] mx-auto px-5 sm:px-8 lg:px-12 2xl:px-16 w-full mt-4 sm:mt-5">
     <div className="h-[3px] rounded-full overflow-hidden" style={{background:'rgba(255,255,255,.12)'}}>
      <motion.div className="h-full origin-left rounded-full" style={{scaleX:bar,background:`linear-gradient(90deg,${ORANGE},${PINK})`}}/></div></div>
   </div></section>);};
@@ -417,7 +417,7 @@ const Brands=()=>{
    setOpen(cur=>{const i=VENTURES.findIndex(v=>v.id===cur);return VENTURES[(i+1)%VENTURES.length].id;});},5200);
   return ()=>clearInterval(id);},[paused,open]);
  return (<section id="ventures" className="relative py-20 sm:py-28" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)}>
-  <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
+  <div className="max-w-[1680px] 2xl:max-w-[1760px] mx-auto px-5 sm:px-8 lg:px-12 2xl:px-16">
    <Head num="02" kicker="PROOF OF WORK" title={<><Letters text="Three brands,"/><br/><span className="v4-fire"><Letters text="built from zero." delay={.25}/></span></>}/>
    <div className="flex flex-wrap gap-3 mb-8" role="tablist" aria-label="Three brands">
     {VENTURES.map(v=>(<button key={v.id} role="tab" aria-selected={open===v.id} onClick={()=>setOpen(open===v.id?null:v.id)}
@@ -448,7 +448,7 @@ const Brands=()=>{
 const Experience=()=>(
  <section id="experience" className="relative py-20 sm:py-28 border-t overflow-hidden" style={{borderColor:'rgba(255,255,255,.08)'}}>
   <div aria-hidden className="absolute rounded-full pointer-events-none" style={{width:620,height:620,bottom:-300,right:-160,background:'radial-gradient(circle,rgba(255,106,0,.13),transparent 65%)',filter:'blur(44px)'}}/>
-  <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8">
+  <div className="relative max-w-[1680px] 2xl:max-w-[1760px] mx-auto px-5 sm:px-8 lg:px-12 2xl:px-16">
    <Head num="03" kicker="EXPERIENCE · TIMELINE" title={<><Letters text="Currently editing"/><br/><span className="v4-fire"><Letters text="for real clients." delay={.3}/></span></>}/>
    <div className="relative pl-8 sm:pl-14">
     <motion.div initial={{scaleY:0}} whileInView={{scaleY:1}} viewport={{once:true}} transition={{duration:1.5,ease:EASE}}
@@ -475,24 +475,34 @@ const ClientWork=({onPlay})=>{
    ...(active?{background:ORANGE,color:'#fff',fontWeight:800,borderColor:ORANGE,boxShadow:'0 12px 38px -10px rgba(255,106,0,.85)'}:{color:'rgba(255,255,255,.6)',borderColor:'rgba(255,255,255,.18)'})});
  return (<section id="client-work" className="relative py-20 sm:py-28 border-t overflow-hidden" style={{borderColor:'rgba(255,255,255,.08)'}}>
   <FluidCanvas className="absolute inset-0 w-full h-full pointer-events-none opacity-40"/>
-  <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8">
+  <div className="relative max-w-[1680px] 2xl:max-w-[1760px] mx-auto px-5 sm:px-8 lg:px-12 2xl:px-16">
    <Head num="01" kicker="CLIENT WORK · PRESS PLAY" title={<><Letters text="Real work. Real brands."/><br/><span className="v4-fire"><Letters text="Press play & watch." delay={.4}/></span></>}/>
    <div className="flex flex-wrap gap-2.5 mb-3">{WORK_BRANDS.map(b=>(<button key={b} onClick={()=>setBrand(b)} style={pill(brand===b)}>{b.toUpperCase()}</button>))}</div>
    <div className="flex flex-wrap gap-2.5 mb-11 items-center">{WORK_TYPES.map(t=>(<button key={t} onClick={()=>setType(t)} style={pill(type===t)}>{t==='All'?'ALL FORMATS':`${TYPE_STYLE[t][0]}S`}</button>))}
     <span className="font-mono text-[10px] tracking-[0.25em]" style={{color:'rgba(255,255,255,.45)'}}>{shown.length} PIECES</span></div>
-   <motion.div layout className="columns-2 md:columns-3 xl:columns-4 gap-3.5 sm:gap-6">
+   <motion.div layout className="columns-2 md:columns-3 xl:columns-4 2xl:columns-5 gap-3.5 sm:gap-6">
     <AnimatePresence mode="popLayout">{shown.map((w,i)=>(
      <motion.button layout key={w.id} initial={{opacity:0,scale:.9,y:28,rotate:i%2?1.5:-1.5}} animate={{opacity:1,scale:1,y:0,rotate:0}} exit={{opacity:0,scale:.9}} transition={{duration:.55,delay:(i%8)*.05,ease:EASE}}
-      onClick={()=>onPlay(w)} className="v4-card group relative block w-full mb-3.5 sm:mb-6 break-inside-avoid text-left overflow-hidden rounded-[1.5rem] sm:rounded-[1.7rem] border" style={{borderColor:'rgba(255,255,255,.13)'}} aria-label={`Open ${w.title}`}>
-      <img src={CLIENT_IMAGES[w.img]} alt={`${w.brand} — ${w.title}`} loading="lazy" className="block w-full h-auto object-contain bg-black transition-transform duration-700 group-hover:scale-[1.03]"/>
-      <span className="absolute inset-0" style={{background:'linear-gradient(to top,rgba(0,0,0,.92),transparent 55%)'}}/>
-      <span className="absolute top-3 left-3 font-mono text-[8.5px] font-bold tracking-[0.2em] px-2.5 py-1.5 rounded-full text-black" style={{background:TYPE_STYLE[w.type][1]}}>{TYPE_STYLE[w.type][0]}</span>
+      onClick={()=>onPlay(w)} className="v4-card group relative block w-full mb-3.5 sm:mb-6 break-inside-avoid text-left overflow-hidden rounded-[1.5rem] sm:rounded-[1.7rem] border bg-[#0b0b12]" style={{borderColor:'rgba(255,255,255,.13)'}} aria-label={`Open ${w.title}`}>
+      <img src={CLIENT_IMAGES[w.img]} alt={`${w.brand} — ${w.title}`} loading="lazy" className={`block w-full h-auto object-contain bg-black ${w.type==='Post'||w.type==='Carousel'?'':'transition-transform duration-700 group-hover:scale-[1.03]'}`}/>
+      {w.type!=='Post'&&w.type!=='Carousel'&&<span className="absolute inset-0" style={{background:'linear-gradient(to top,rgba(0,0,0,.92),transparent 55%)'}}/>}
+      {w.type!=='Post'&&w.type!=='Carousel'&&<span className="absolute top-3 left-3 font-mono text-[8.5px] font-bold tracking-[0.2em] px-2.5 py-1.5 rounded-full text-black" style={{background:TYPE_STYLE[w.type][1]}}>{TYPE_STYLE[w.type][0]}</span>}
       {w.video&&<span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center text-white border transition-all duration-500 group-hover:scale-125"
         style={{background:'rgba(255,255,255,.14)',backdropFilter:'blur(10px)',borderColor:'rgba(255,255,255,.45)'}}><FiPlay size={19}/></span>}
-      {w.slides&&<span className="absolute top-3 right-3 font-mono text-[9px] px-2 py-1 rounded-md text-white" style={{background:'rgba(0,0,0,.65)'}}>1/{w.slides.length}</span>}
-      <span className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4"><span className="block font-mono text-[8.5px] tracking-[0.28em]" style={{color:w.accent}}>{w.brand.toUpperCase()}</span>
-       <span className="block font-display font-bold text-[13px] sm:text-[14px] leading-snug text-white mt-1">{w.title}</span>
-       <span className="block font-mono text-[9px] tracking-[0.2em] mt-1.5" style={{color:'rgba(255,255,255,.55)'}}>{w.video?'TAP TO PLAY':w.slides?'TAP TO SWIPE':'TAP TO VIEW'}</span></span>
+      {(w.type==='Post'||w.type==='Carousel')?(
+       <span className="block p-3.5 sm:p-4" style={{background:'linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015))',borderTop:'1px solid rgba(255,255,255,.09)'}}>
+        <span className="flex items-center justify-between gap-2">
+         <span className="font-mono text-[8.5px] tracking-[0.28em]" style={{color:w.accent}}>{w.brand.toUpperCase()}</span>
+         <span className="font-mono text-[8px] font-bold tracking-[0.18em] px-2 py-1 rounded-full text-black shrink-0" style={{background:TYPE_STYLE[w.type][1]}}>{TYPE_STYLE[w.type][0]}{w.slides?` · 1/${w.slides.length}`:''}</span>
+        </span>
+        <span className="block font-display font-bold text-[13px] sm:text-[14px] leading-snug text-white mt-1.5">{w.title}</span>
+        <span className="block font-mono text-[9px] tracking-[0.2em] mt-1.5" style={{color:'rgba(255,255,255,.55)'}}>{w.slides?'TAP TO SWIPE':'TAP TO VIEW'}</span>
+       </span>
+      ):(
+       <span className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4"><span className="block font-mono text-[8.5px] tracking-[0.28em]" style={{color:w.accent}}>{w.brand.toUpperCase()}</span>
+        <span className="block font-display font-bold text-[13px] sm:text-[14px] leading-snug text-white mt-1">{w.title}</span>
+        <span className="block font-mono text-[9px] tracking-[0.2em] mt-1.5" style={{color:'rgba(255,255,255,.55)'}}>{w.video?'TAP TO PLAY':'TAP TO VIEW'}</span></span>
+      )}
      </motion.button>))}</AnimatePresence>
    </motion.div>
    {shown.length===0&&<p className="text-center py-12" style={{color:'rgba(255,255,255,.55)'}}>No pieces in this combination yet — try another filter.</p>}
@@ -500,7 +510,7 @@ const ClientWork=({onPlay})=>{
 
 const Services=()=>(
  <section className="relative py-20 sm:py-28 border-t" style={{borderColor:'rgba(255,255,255,.08)'}}>
-  <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
+  <div className="max-w-[1680px] 2xl:max-w-[1760px] mx-auto px-5 sm:px-8 lg:px-12 2xl:px-16">
    <Head num="04" kicker="HIRE ME FOR" title={<><Letters text="What I can run"/><br/><span className="v4-fire"><Letters text="for your brand." delay={.3}/></span></>}/>
    <div className="grid md:grid-cols-3 gap-5">{SERVICES.map((s,i)=>(
     <Reveal key={s.t} delay={i*.1}><div className="v4-card v5-shine relative h-full rounded-[1.8rem] border p-7 sm:p-8 overflow-hidden"
@@ -526,7 +536,7 @@ const Process=()=>{const ref=useRef(null);
  return (<section ref={ref} className="relative py-20 sm:py-28 border-t overflow-hidden" style={{borderColor:'rgba(255,255,255,.08)'}}>
   <img src={STUDIO_BG} alt="" aria-hidden className="absolute inset-0 w-full h-full object-cover opacity-[0.34] pointer-events-none"/>
   <div aria-hidden className="absolute inset-0 pointer-events-none" style={{background:'linear-gradient(to bottom,#05060a,rgba(5,6,10,.55) 30%,rgba(5,6,10,.55) 70%,#05060a)'}}/>
-  <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8">
+  <div className="relative max-w-[1680px] 2xl:max-w-[1760px] mx-auto px-5 sm:px-8 lg:px-12 2xl:px-16">
    <Head num="05" kicker="HOW I WORK" title={<><Letters text="From idea to"/><br/><span className="v4-fire"><Letters text="posted. Fast." delay={.25}/></span></>}/>
    <div className="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
     <div aria-hidden className="absolute left-0 right-0 top-9 h-[2px] hidden lg:block" style={{background:'rgba(255,255,255,.1)'}}>
@@ -554,7 +564,7 @@ const Hire=()=>{const ref=useRef(null);
   <img src={STUDIO_BG} alt="" aria-hidden className="absolute inset-0 w-full h-full object-cover opacity-[0.28] pointer-events-none"/>
   <div aria-hidden className="absolute inset-0 pointer-events-none" style={{background:'radial-gradient(760px 420px at 50% 42%,transparent,rgba(5,6,10,.88) 78%)'}}/>
   <FluidCanvas className="absolute inset-0 w-full h-full pointer-events-none"/>
-  <motion.div style={{y,scale:sc}} className="relative max-w-[980px] mx-auto px-5">
+  <motion.div style={{y,scale:sc}} className="relative max-w-[1100px] mx-auto px-5">
    <Reveal><p className="font-mono text-[10px] tracking-[0.45em]" style={{color:ORANGE}}>READY // WHEN YOU ARE</p>
    <h2 className="font-display font-extrabold mt-6" style={{fontSize:'clamp(2.1rem,5.8vw,4.4rem)',lineHeight:1.14,letterSpacing:'-0.01em'}}>
     <Letters text="LET'S MAKE YOUR"/><br/><Letters text="BRAND " delay={.35}/><span className="v4-fire v4-3d"><Letters text="IMPOSSIBLE" delay={.55}/></span><br/><Letters text="TO IGNORE." delay={.9}/></h2>
