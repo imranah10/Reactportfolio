@@ -164,13 +164,13 @@ const VENTURES = [
     accent: '#4cd7f6',
     monogram: 'PK',
     logo: '/creator/logos/pipsio-logo.png',
-    desc: 'A 3D nursery-rhymes universe with original characters — Roary, Mimi, Gola & Pip. Weekly songs and stories produced end-to-end with an AI pipeline: script to final render.',
-    metrics: ['original characters', '3D AI pipeline', 'weekly uploads', 'YouTube + IG + FB'],
+    desc: 'A 3D animated kids channel of short stories with feelings — Roary the Lion, Pip the Bunny, Mimi the Monkey & Gola the Elephant. Original characters and stories produced end-to-end with an AI pipeline: script to final render.',
+    metrics: ['original characters', '3D AI pipeline', 'short stories', 'YouTube + IG + FB'],
     profile: {
       platform: 'YT',
       handle: '@pipsiokidsofficial',
       name: 'Pipsio Kids',
-      bio: 'Fun 3D nursery rhymes & kids songs · Roary · Mimi · Gola · Pip',
+      bio: '3D animated short stories · Roary · Pip · Mimi · Gola',
       stat: '16 videos',
       ring: 'linear-gradient(45deg, #ff4e4e, #4cd7f6)',
     },
@@ -180,10 +180,32 @@ const VENTURES = [
       { icon: FiFacebook, label: 'Facebook Page', href: 'https://www.facebook.com/profile.php?id=61596286498251' },
     ],
   },
+  {
+    id: 'tinyora',
+    tag: 'TINY BUILDS · ASMR · AI MAGIC',
+    name: 'Tinyora',
+    accent: '#ff4ecd',
+    monogram: 'TY',
+    desc: 'Tiny builds, satisfying ASMR and AI magic in short-form video — miniature worlds and oddly satisfying transformations, made end-to-end with an AI pipeline for Instagram, YouTube and Facebook.',
+    metrics: ['tiny builds', 'ASMR', 'AI magic', 'IG + YT + FB'],
+    profile: {
+      platform: 'IG',
+      handle: '@tinyora.official',
+      name: 'Tinyora',
+      bio: 'Tiny builds · ASMR · AI magic',
+      stat: 'short-form video',
+      ring: 'linear-gradient(45deg, #ff4ecd, #f6c26b)',
+    },
+    links: [
+      { icon: FiInstagram, label: '@tinyora.official', href: 'https://www.instagram.com/tinyora.official/' },
+      { icon: FiYoutube, label: '@tinyora.official', href: 'https://www.youtube.com/@tinyora.official' },
+      { icon: FiFacebook, label: 'Facebook Page', href: 'https://www.facebook.com/profile.php?id=61596276045378' },
+    ],
+  },
 ];
 
 
-const STATS=[{n:3,s:'',l:'brands built & running'},{n:57,s:'+',l:'AI tools shipped'},{n:33,s:'',l:'client pieces — press play'},{n:90,s:'',l:'days hands-free content'}];
+const STATS=[{n:4,s:'',l:'brands built & running'},{n:57,s:'+',l:'AI tools shipped'},{n:33,s:'',l:'client pieces — press play'},{n:90,s:'',l:'days hands-free content'}];
 const SERVICES=[
  {t:'AI Video Creation',d:'Reels that stop thumbs. Concept → storyboard → AI render → captions → publish-ready.',items:['AI reels & promo videos','3D animation, original characters','Motion graphics & typography','Voice, music & sound design']},
  {t:'Social Media Management',d:'Accounts run like systems — calendars, engines, prime-time clocks, zero missed posts.',items:['IG · FB · YT · Pinterest · LinkedIn','Automated posting pipelines','Hooks, captions & hashtags','Growth reports that mean something']},
@@ -424,28 +446,25 @@ const Horizontal=({onPlay})=>{
   </div></section>);};
 
 const Brands=()=>{
- const [open,setOpen]=useState('toolverse');const [paused,setPaused]=useState(false);
- useEffect(()=>{if(paused||!open)return;const id=setInterval(()=>{
-   setOpen(cur=>{const i=VENTURES.findIndex(v=>v.id===cur);return VENTURES[(i+1)%VENTURES.length].id;});},5200);
-  return ()=>clearInterval(id);},[paused,open]);
- return (<section id="ventures" className="relative py-20 sm:py-28" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)}>
+ const [open,setOpen]=useState('toolverse');
+ return (<section id="ventures" className="relative py-20 sm:py-28">
   <div className="max-w-[1680px] 2xl:max-w-[1760px] mx-auto px-5 sm:px-8 lg:px-12 2xl:px-16">
-   <Head num="02" kicker="PROOF OF WORK" title={<><Letters text="Three brands,"/><br/><span className="v4-fire"><Letters text="built from zero." delay={.25}/></span></>}/>
-   <div className="flex flex-wrap gap-3 mb-8" role="tablist" aria-label="Three brands">
-    {VENTURES.map(v=>(<button key={v.id} role="tab" aria-selected={open===v.id} onClick={()=>setOpen(open===v.id?null:v.id)}
+   <Head num="02" kicker="PROOF OF WORK" title={<><Letters text="Four brands,"/><br/><span className="v4-fire"><Letters text="built from zero." delay={.25}/></span></>}/>
+   <div className="flex flex-wrap gap-3 mb-8" role="tablist" aria-label="Four brands">
+    {VENTURES.map(v=>(<button key={v.id} role="tab" aria-selected={open===v.id} onClick={()=>setOpen(v.id)}
       className="relative overflow-hidden font-mono text-[11px] tracking-[0.18em] px-6 py-3.5 rounded-full border transition-all duration-300"
       style={open===v.id?{background:v.accent,color:'#000',fontWeight:800,borderColor:v.accent,boxShadow:`0 14px 44px -10px ${v.accent}`}:{color:'rgba(255,255,255,.65)',borderColor:'rgba(255,255,255,.18)'}}>
       {v.name.toUpperCase()} {open===v.id?'−':'+'}
-      {open===v.id&&!paused&&<motion.span key={v.id} initial={{scaleX:0}} animate={{scaleX:1}} transition={{duration:5.2,ease:'linear'}}
-        className="absolute bottom-0 left-0 right-0 h-[3px] origin-left" style={{background:'rgba(0,0,0,.55)'}}/>}
      </button>))}</div>
    <AnimatePresence mode="wait">{VENTURES.filter(v=>v.id===open).map(v=>(
     <motion.div key={v.id} initial={{opacity:0,y:36,scale:.98,filter:'blur(6px)'}} animate={{opacity:1,y:0,scale:1,filter:'blur(0px)'}} exit={{opacity:0,y:-18,filter:'blur(6px)'}} transition={{duration:.55,ease:EASE}}
      className="relative rounded-[2rem] border p-7 sm:p-12 overflow-hidden" style={{borderColor:`${v.accent}55`,background:`radial-gradient(720px 400px at 85% 0%,${v.accent}24,transparent 60%),rgba(255,255,255,.03)`}}>
      <span aria-hidden className="v4-outline absolute -right-3 -top-8 font-display font-extrabold select-none pointer-events-none" style={{fontSize:'clamp(3.5rem,9vw,6.5rem)',opacity:.28,lineHeight:1}}>{v.monogram}</span>
      <div className="relative grid md:grid-cols-[auto_1fr] gap-7 sm:gap-9 items-start">
-      <motion.img src={v.logo} alt={`${v.name} logo`} initial={{rotate:-6,scale:.85}} animate={{rotate:0,scale:1}} transition={{duration:.7,ease:EASE}}
+      {v.logo?<motion.img src={v.logo} alt={`${v.name} logo`} initial={{rotate:-6,scale:.85}} animate={{rotate:0,scale:1}} transition={{duration:.7,ease:EASE}}
         className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl object-contain p-3 border" style={{background:'rgba(0,0,0,.5)',borderColor:'rgba(255,255,255,.16)'}}/>
+      :<motion.div initial={{rotate:-6,scale:.85}} animate={{rotate:0,scale:1}} transition={{duration:.7,ease:EASE}} aria-label={`${v.name} logo`}
+        className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl border flex items-center justify-center font-display font-extrabold text-3xl" style={{background:'rgba(0,0,0,.5)',borderColor:`${v.accent}66`,color:v.accent}}>{v.monogram}</motion.div>}
       <div><p className="font-mono text-[9px] tracking-[0.35em]" style={{color:v.accent}}>{v.tag}</p>
        <h3 className="font-display font-extrabold mt-2" style={{fontSize:'clamp(1.8rem,4.2vw,3rem)',lineHeight:1.12}}>{v.name}</h3>
        <p className="mt-4 max-w-[640px] leading-relaxed" style={{color:'rgba(255,255,255,.68)'}}>{v.desc}</p>
@@ -454,7 +473,6 @@ const Brands=()=>{
         <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-mono text-[11px] hover:underline" style={{color:v.accent}}><l.icon size={14}/>{l.label}<FiArrowUpRight size={11}/></a>))}</div>
       </div></div>
     </motion.div>))}</AnimatePresence>
-   {!open&&<p style={{color:'rgba(255,255,255,.55)'}}>Tap a brand tab to open it.</p>}
   </div></section>);};
 
 const Experience=()=>(
@@ -467,7 +485,7 @@ const Experience=()=>(
       className="absolute left-[7px] sm:left-[13px] top-2 bottom-2 w-[3px] origin-top rounded-full" style={{background:`linear-gradient(${ORANGE},${PINK},${CYAN})`}}/>
     {[
      {d:'9 DEC 2026 — PRESENT',t:'AI Video Editor · VBF Studios',href:'https://vbfstudios.com/',c:ORANGE,body:'AI reels, promo videos, thumbnails, carousels and social content for client brands — concept and storyboard to final render, captions and publish-ready files.',chips:['Event Hub','FinkiBaat','FinMind','Robus India','Trail-A-Thon','Limestone','Shubham Associate','64 CL']},
-     {d:'NOV 2026 — PRESENT',t:'Founder · ToolVerse / Aurelian Canvas / Pipsio Kids',c:PINK,body:'Three brands built from zero and run daily by automation engines I coded — content calendars, AI pipelines, multi-platform publishing.',chips:['57+ AI tools','16K art label','3D kids universe']},
+     {d:'NOV 2026 — PRESENT',t:'Founder · ToolVerse / Aurelian Canvas / Pipsio Kids / Tinyora',c:PINK,body:'Four brands built from zero and run daily by automation engines I coded — content calendars, AI pipelines, multi-platform publishing.',chips:['57+ AI tools','16K art label','3D kids universe','tiny builds & ASMR']},
      {d:'AUG — NOV 2025',t:'AI Full Stack Developer · MyVirtualMate, Melbourne (Remote)',c:CYAN,body:'Built and shipped web products with AI-assisted development, plus social media content for client projects.',chips:['Remote · Australia','Lovable · Cursor · n8n']},
     ].map((j,i)=>(
      <Reveal key={j.t} delay={i*.1}><div className="relative pb-12 last:pb-0">
@@ -482,6 +500,7 @@ const Experience=()=>(
 
 const ClientWork=({onPlay})=>{
  const [brand,setBrand]=useState('All Work');const [type,setType]=useState('All');
+ const [brandOpen,setBrandOpen]=useState(false);const [typeOpen,setTypeOpen]=useState(false);
  const shown=WORK.filter(w=>(brand==='All Work'||w.brand===brand)&&(type==='All'||w.type===type));
  const pill=(active)=>({fontFamily:'monospace',fontSize:10,letterSpacing:'.16em',padding:'10px 18px',borderRadius:999,border:'1px solid',transition:'all .3s',cursor:'pointer',
    ...(active?{background:ORANGE,color:'#fff',fontWeight:800,borderColor:ORANGE,boxShadow:'0 12px 38px -10px rgba(255,106,0,.85)'}:{color:'rgba(255,255,255,.6)',borderColor:'rgba(255,255,255,.18)'})});
@@ -489,9 +508,18 @@ const ClientWork=({onPlay})=>{
   <FluidCanvas className="absolute inset-0 w-full h-full pointer-events-none opacity-40"/>
   <div className="relative max-w-[1680px] 2xl:max-w-[1760px] mx-auto px-5 sm:px-8 lg:px-12 2xl:px-16">
    <Head num="01" kicker="CLIENT WORK · PRESS PLAY" title={<><Letters text="Real work. Real brands."/><br/><span className="v4-fire"><Letters text="Press play & watch." delay={.4}/></span></>}/>
-   <div className="flex flex-wrap gap-2.5 mb-3">{WORK_BRANDS.map(b=>(<button key={b} onClick={()=>setBrand(b)} style={pill(brand===b)}>{b.toUpperCase()}</button>))}</div>
-   <div className="flex flex-wrap gap-2.5 mb-11 items-center">{WORK_TYPES.map(t=>(<button key={t} onClick={()=>setType(t)} style={pill(type===t)}>{t==='All'?'ALL FORMATS':`${TYPE_STYLE[t][0]}S`}</button>))}
-    <span className="font-mono text-[10px] tracking-[0.25em]" style={{color:'rgba(255,255,255,.45)'}}>{shown.length} PIECES</span></div>
+   {(()=>{const visibleBrands=brandOpen?WORK_BRANDS:(()=>{const first=WORK_BRANDS.slice(0,4);return first.includes(brand)?first:[WORK_BRANDS[0],...WORK_BRANDS.slice(1,3),brand];})();
+   const visibleTypes=typeOpen?WORK_TYPES:(()=>{const first=WORK_TYPES.slice(0,4);return first.includes(type)?first:[WORK_TYPES[0],...WORK_TYPES.slice(1,3),type];})();
+   const allPill=(selected,expanded)=>({...pill(selected&&expanded),...(selected&&!expanded?{background:'rgba(255,106,0,.28)',color:'#ffb27a',fontWeight:800,borderColor:'rgba(255,106,0,.45)',boxShadow:'none'}:{}),...(!selected&&expanded?{background:'rgba(255,106,0,.16)',color:'#ffb27a',borderColor:'rgba(255,106,0,.5)'}:{})});
+   return (<>
+   <div className="flex gap-2.5 mb-3 overflow-x-auto v4-hide-scroll sm:flex-wrap" style={{transition:'all .35s ease'}}>{visibleBrands.map(b=>(b==='All Work'
+     ?<button key={b} aria-expanded={brandOpen} onClick={()=>{setBrand('All Work');setBrandOpen(o=>!o);}} style={{...allPill(brand===b,brandOpen),flexShrink:0}}>{b.toUpperCase()} {brandOpen?'−':'+'}</button>
+     :<button key={b} onClick={()=>setBrand(brand===b?'All Work':b)} style={{...pill(brand===b),flexShrink:0}}>{b.toUpperCase()}</button>))}</div>
+   <div className="flex gap-2.5 mb-11 items-center overflow-x-auto v4-hide-scroll sm:flex-wrap" style={{transition:'all .35s ease'}}>{visibleTypes.map(t=>(t==='All'
+     ?<button key={t} aria-expanded={typeOpen} onClick={()=>{setType('All');setTypeOpen(o=>!o);}} style={{...allPill(type===t,typeOpen),flexShrink:0}}>ALL FORMATS {typeOpen?'−':'+'}</button>
+     :<button key={t} onClick={()=>setType(type===t?'All':t)} style={{...pill(type===t),flexShrink:0}}>{`${TYPE_STYLE[t][0]}S`}</button>))}
+    <span className="font-mono text-[10px] tracking-[0.25em] shrink-0" style={{color:'rgba(255,255,255,.45)'}}>{shown.length} PIECES</span></div>
+   </>);})()}
    <motion.div layout className="columns-2 md:columns-3 xl:columns-4 2xl:columns-5 gap-3.5 sm:gap-6">
     <AnimatePresence mode="popLayout">{shown.map((w,i)=>(
      <motion.button layout key={w.id} initial={{opacity:0,scale:.9,y:28,rotate:i%2?1.5:-1.5}} animate={{opacity:1,scale:1,y:0,rotate:0}} exit={{opacity:0,scale:.9}} transition={{duration:.55,delay:(i%8)*.05,ease:EASE}}
