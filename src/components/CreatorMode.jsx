@@ -249,15 +249,18 @@ const WorkLightbox = ({ item, onClose }) => {
   if (!item) return null;
   // Aspect per type: Reel + Thumbnail are 9:16, Post + Carousel are 4:5.
   // Width is derived from the height actually available AFTER reserving
-  // 150px for overlay padding + caption + gap, so the whole piece —
-  // image, caption and close button — fits one screen with no scrolling
-  // and nothing cut, on laptop, desktop and mobile alike.
+  // 190px for overlay padding (24px top + 24px bottom) + caption (~90px)
+  // + breathing gap, so the whole piece — image top with a visible gap
+  // below the screen top, caption and close button — fits one screen
+  // with no scrolling and nothing cut, on laptop, desktop and mobile.
+  // Overlay z-index 9999: the site nav (in App, outside this file) sits
+  // above the old z-[120] and was covering the image top + close button.
   const tall = Boolean(item.video) || item.type === 'Thumbnail';
   const lightboxWidth = tall
-    ? 'min(420px, 94vw, calc((100dvh - 150px) * 9 / 16))'
-    : 'min(560px, 94vw, calc((100dvh - 150px) * 4 / 5))';
+    ? 'min(420px, 94vw, calc((100dvh - 190px) * 9 / 16))'
+    : 'min(560px, 94vw, calc((100dvh - 190px) * 4 / 5))';
   return (
-    <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} className="fixed inset-0 z-[120] h-[100dvh] overflow-hidden bg-black/92 backdrop-blur-xl flex items-center justify-center p-3 sm:p-4" onClick={onClose}>
+    <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} className="fixed inset-0 h-[100dvh] overflow-hidden bg-black/92 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6" style={{zIndex:9999}} onClick={onClose}>
       <motion.div initial={{scale:0.92,y:24}} animate={{scale:1,y:0}} exit={{scale:0.95,y:12}} transition={{duration:0.45,ease:EASE}}
         className="relative w-full max-h-full flex flex-col" style={{maxWidth:lightboxWidth}} onClick={(e)=>e.stopPropagation()}>
         <div className="absolute -inset-4 rounded-[2rem] blur-3xl opacity-30 pointer-events-none" style={{background:item.accent}} />
@@ -282,7 +285,7 @@ const WorkLightbox = ({ item, onClose }) => {
           </div>
           <a href={item.href} target="_blank" rel="noreferrer" className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[10px] tracking-widest text-white/80 border border-white/25 rounded-lg px-3 py-2 hover:bg-white/10"><FiInstagram size={12}/> VIEW</a>
         </div>
-        <button aria-label="Close" onClick={onClose} className="absolute top-2 right-2 z-20 w-10 h-10 rounded-full bg-white text-black font-bold shadow-xl hover:rotate-90 transition-transform duration-300">✕</button>
+        <button aria-label="Close" onClick={onClose} className="absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-white text-black font-bold shadow-xl hover:rotate-90 transition-transform duration-300">✕</button>
       </motion.div>
     </motion.div>
   );
