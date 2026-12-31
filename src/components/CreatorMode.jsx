@@ -500,7 +500,7 @@ const Experience=()=>(
 
 const ClientWork=({onPlay})=>{
  const [brand,setBrand]=useState('All Work');const [type,setType]=useState('All');
- const [brandOpen,setBrandOpen]=useState(false);const [typeOpen,setTypeOpen]=useState(false);
+ const [expanded,setExpanded]=useState(false);
  const shown=WORK.filter(w=>(brand==='All Work'||w.brand===brand)&&(type==='All'||w.type===type));
  const pill=(active)=>({fontFamily:'monospace',fontSize:10,letterSpacing:'.16em',padding:'10px 18px',borderRadius:999,border:'1px solid',transition:'all .3s',cursor:'pointer',
    ...(active?{background:ORANGE,color:'#fff',fontWeight:800,borderColor:ORANGE,boxShadow:'0 12px 38px -10px rgba(255,106,0,.85)'}:{color:'rgba(255,255,255,.6)',borderColor:'rgba(255,255,255,.18)'})});
@@ -508,22 +508,22 @@ const ClientWork=({onPlay})=>{
   <FluidCanvas className="absolute inset-0 w-full h-full pointer-events-none opacity-40"/>
   <div className="relative max-w-[1680px] 2xl:max-w-[1760px] mx-auto px-5 sm:px-8 lg:px-12 2xl:px-16">
    <Head num="01" kicker="CLIENT WORK · PRESS PLAY" title={<><Letters text="Real work. Real brands."/><br/><span className="v4-fire"><Letters text="Press play & watch." delay={.4}/></span></>}/>
-   {(()=>{const visibleBrands=brandOpen?WORK_BRANDS:(()=>{const first=WORK_BRANDS.slice(0,4);return first.includes(brand)?first:[WORK_BRANDS[0],...WORK_BRANDS.slice(1,3),brand];})();
-   const visibleTypes=typeOpen?WORK_TYPES:(()=>{const first=WORK_TYPES.slice(0,4);return first.includes(type)?first:[WORK_TYPES[0],...WORK_TYPES.slice(1,3),type];})();
+   {(()=>{const visibleBrands=expanded?WORK_BRANDS:(()=>{const first=WORK_BRANDS.slice(0,4);return first.includes(brand)?first:[WORK_BRANDS[0],...WORK_BRANDS.slice(1,3),brand];})();
+   const visibleTypes=expanded?WORK_TYPES:(()=>{const first=WORK_TYPES.slice(0,4);return first.includes(type)?first:[WORK_TYPES[0],...WORK_TYPES.slice(1,3),type];})();
    const allPill=(selected,expanded)=>({...pill(selected&&expanded),...(selected&&!expanded?{background:'rgba(255,106,0,.28)',color:'#ffb27a',fontWeight:800,borderColor:'rgba(255,106,0,.45)',boxShadow:'none'}:{}),...(!selected&&expanded?{background:'rgba(255,106,0,.16)',color:'#ffb27a',borderColor:'rgba(255,106,0,.5)'}:{})});
    return (<>
    <div className="flex gap-2.5 mb-3 overflow-x-auto v4-hide-scroll sm:flex-wrap" style={{transition:'all .35s ease'}}>{visibleBrands.map(b=>(b==='All Work'
-     ?<button key={b} aria-expanded={brandOpen} onClick={()=>{setBrand('All Work');setBrandOpen(o=>!o);}} style={{...allPill(brand===b,brandOpen),flexShrink:0}}>{b.toUpperCase()} {brandOpen?'−':'+'}</button>
-     :<button key={b} onClick={()=>setBrand(brand===b?'All Work':b)} style={{...pill(brand===b),flexShrink:0}}>{b.toUpperCase()}</button>))}</div>
+     ?<button key={b} aria-expanded={expanded} onClick={()=>{setBrand('All Work');setExpanded(o=>!o);}} style={{...allPill(brand===b,expanded),flexShrink:0}}>{b.toUpperCase()} {expanded?'−':'+'}</button>
+     :<button key={b} onClick={()=>{if(brand===b){setBrand('All Work');if(type==='All')setExpanded(false);}else{setBrand(b);setExpanded(true);}}} style={{...pill(brand===b),flexShrink:0}}>{b.toUpperCase()}</button>))}</div>
    <div className="flex gap-2.5 mb-11 items-center overflow-x-auto v4-hide-scroll sm:flex-wrap" style={{transition:'all .35s ease'}}>{visibleTypes.map(t=>(t==='All'
-     ?<button key={t} aria-expanded={typeOpen} onClick={()=>{setType('All');setTypeOpen(o=>!o);}} style={{...allPill(type===t,typeOpen),flexShrink:0}}>ALL FORMATS {typeOpen?'−':'+'}</button>
-     :<button key={t} onClick={()=>setType(type===t?'All':t)} style={{...pill(type===t),flexShrink:0}}>{`${TYPE_STYLE[t][0]}S`}</button>))}
+     ?<button key={t} aria-expanded={expanded} onClick={()=>{setType('All');setExpanded(o=>!o);}} style={{...allPill(type===t,expanded),flexShrink:0}}>ALL FORMATS {expanded?'−':'+'}</button>
+     :<button key={t} onClick={()=>{if(type===t){setType('All');if(brand==='All Work')setExpanded(false);}else{setType(t);setExpanded(true);}}} style={{...pill(type===t),flexShrink:0}}>{`${TYPE_STYLE[t][0]}S`}</button>))}
     <span className="font-mono text-[10px] tracking-[0.25em] shrink-0" style={{color:'rgba(255,255,255,.45)'}}>{shown.length} PIECES</span></div>
    </>);})()}
    <motion.div layout className="columns-2 md:columns-3 xl:columns-4 2xl:columns-5 gap-3.5 sm:gap-6">
     <AnimatePresence mode="popLayout">{shown.map((w,i)=>(
      <motion.button layout key={w.id} initial={{opacity:0,scale:.9,y:28,rotate:i%2?1.5:-1.5}} animate={{opacity:1,scale:1,y:0,rotate:0}} exit={{opacity:0,scale:.9}} transition={{duration:.55,delay:(i%8)*.05,ease:EASE}}
-      onClick={()=>onPlay(w)} className="v4-card group relative block w-full mb-3.5 sm:mb-6 break-inside-avoid text-left overflow-hidden rounded-[1.5rem] sm:rounded-[1.7rem] border bg-[#0b0b12]" style={{borderColor:'rgba(255,255,255,.13)'}} aria-label={`Open ${w.title}`}>
+      onClick={()=>onPlay(w)} className={`v4-card group relative w-full mb-3.5 sm:mb-6 break-inside-avoid text-left overflow-hidden rounded-[1.5rem] sm:rounded-[1.7rem] border bg-[#0b0b12] ${expanded||i<2?'block':i===2?'hidden md:block':i===3?'hidden xl:block':i===4?'hidden 2xl:block':'hidden'}`} style={{borderColor:'rgba(255,255,255,.13)'}} aria-label={`Open ${w.title}`}>
       <img src={CLIENT_IMAGES[w.img]} alt={`${w.brand} — ${w.title}`} loading="lazy" className={`block w-full h-auto object-contain bg-black ${w.type==='Post'||w.type==='Carousel'?'':'transition-transform duration-700 group-hover:scale-[1.03]'}`}/>
       {w.type!=='Post'&&w.type!=='Carousel'&&<span className="absolute inset-0" style={{background:'linear-gradient(to top,rgba(0,0,0,.92),transparent 55%)'}}/>}
       {w.type!=='Post'&&w.type!=='Carousel'&&<span className="absolute top-3 left-3 font-mono text-[8.5px] font-bold tracking-[0.2em] px-2.5 py-1.5 rounded-full text-black" style={{background:TYPE_STYLE[w.type][1]}}>{TYPE_STYLE[w.type][0]}</span>}
