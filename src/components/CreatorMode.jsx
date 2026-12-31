@@ -183,7 +183,7 @@ const VENTURES = [
 ];
 
 
-const STATS=[{n:3,s:'',l:'brands built & running'},{n:57,s:'+',l:'AI tools shipped'},{n:24,s:'',l:'client pieces — press play'},{n:90,s:'',l:'days hands-free content'}];
+const STATS=[{n:3,s:'',l:'brands built & running'},{n:57,s:'+',l:'AI tools shipped'},{n:33,s:'',l:'client pieces — press play'},{n:90,s:'',l:'days hands-free content'}];
 const SERVICES=[
  {t:'AI Video Creation',d:'Reels that stop thumbs. Concept → storyboard → AI render → captions → publish-ready.',items:['AI reels & promo videos','3D animation, original characters','Motion graphics & typography','Voice, music & sound design']},
  {t:'Social Media Management',d:'Accounts run like systems — calendars, engines, prime-time clocks, zero missed posts.',items:['IG · FB · YT · Pinterest · LinkedIn','Automated posting pipelines','Hooks, captions & hashtags','Growth reports that mean something']},
@@ -204,18 +204,27 @@ const WORK = [
   { id:'trail-reel2', brand:'Trail-A-Thon', type:'Reel', title:'Trail-A-Thon 2027 — updated reel', img:'trail-reel2.jpg', video:'trail-reel2', href:'https://www.instagram.com/trailathon', accent:'#ff8a4e' },
   { id:'trail-carousel', brand:'Trail-A-Thon', type:'Carousel', title:'Trail-A-Thon — 6-slide carousel (V15 Final)', img:'trail-c1.jpg', slides:['trail-c1.jpg','trail-c2.jpg','trail-c3.jpg','trail-c4.jpg','trail-c5.jpg','trail-c6.jpg'], href:'https://www.instagram.com/trailathon', accent:'#ff8a4e' },
   { id:'finkibaat-digital-karz', brand:'FinkiBaat', type:'Reel', title:'Digital Karz — Hindi finance reel', img:'finki-digital-karz.jpg', video:'finkibaat-digital-karz', href:'https://www.instagram.com/finkibaat_/', accent:'#4cd7f6' },
-  { id:'finkibaat-shaadi-budget', brand:'FinkiBaat', type:'Reel', title:'Shaadi ka Budget — Hindi finance reel', img:'finki-shaadi-budget.jpg', video:'finkibaat-shaadi-budget', href:'https://www.instagram.com/finkibaat_/', accent:'#4cd7f6' },
+  { id:'finkibaat-shaadi-budget', brand:'FinkiBaat', type:'Reel', title:'Shaadi ka Card — Hindi finance reel', img:'finki-shaadi-budget.jpg', video:'finkibaat-shaadi-budget', href:'https://www.instagram.com/finkibaat_/', accent:'#4cd7f6' },
   { id:'finkibaat-post-shaadi', brand:'FinkiBaat', type:'Post', title:'Shaadi Budget — Instagram post design', img:'finki-post-shaadi.jpg', href:'https://www.instagram.com/finkibaat_/', accent:'#4cd7f6' },
-  { id:'finkibaat-post-subscriptions', brand:'FinkiBaat', type:'Post', title:'Subscriptions ₹99 — Instagram post design', img:'finki-post-subscriptions.jpg', href:'https://www.instagram.com/finkibaat_/', accent:'#4cd7f6' },
+  { id:'finkibaat-post-subscriptions', brand:'FinkiBaat', type:'Post', title:'Kab Kaata? ₹99 Subscriptions — post design', img:'finki-post-subscriptions.jpg', href:'https://www.instagram.com/finkibaat_/', accent:'#4cd7f6' },
   { id:'limestone-part1', brand:'Limestone', type:'Reel', title:'Limestone — Part 1 final edit reel', img:'limestone-part1.jpg', video:'limestone-part1', href:'https://www.instagram.com/', accent:'#d4a373' },
   { id:'robus-boxstream', brand:'Robus India', type:'Reel', title:'Robus BoxStream — product reel', img:'robus-boxstream.jpg', video:'robus-boxstream', href:'https://www.instagram.com/robusindia', accent:'#f6c26b' },
   { id:'robus-carousel', brand:'Robus India', type:'Carousel', title:'Smarter Factories — 6-slide carousel', img:'robus-c1.jpg', slides:['robus-c1.jpg','robus-c2.jpg','robus-c3.jpg','robus-c4.jpg','robus-c5.jpg','robus-c6.jpg'], href:'https://www.instagram.com/robusindia', accent:'#f6c26b' },
   { id:'shubham-reel2', brand:'Shubham Associate', type:'Reel', title:'Shubham Associate — promo reel', img:'shubham-reel2.jpg', video:'shubham-reel2', href:'https://www.instagram.com/', accent:'#7ee0a3' },
   { id:'trail-energetic', brand:'Trail-A-Thon', type:'Reel', title:'Trail-A-Thon — energetic reel', img:'trail-energetic.jpg', video:'trail-energetic', href:'https://www.instagram.com/trailathon', accent:'#ff8a4e' },
   { id:'trail-typography', brand:'Trail-A-Thon', type:'Reel', title:'Trail-A-Thon — typography reel v2', img:'trail-typography.jpg', video:'trail-typography', href:'https://www.instagram.com/trailathon', accent:'#ff8a4e' },
+  { id:'finkibaat-free-delivery', brand:'FinkiBaat', type:'Reel', title:'Free Delivery — Hindi finance reel', img:'finki-free-delivery.jpg', video:'finkibaat-free-delivery', href:'https://www.instagram.com/finkibaat_/', accent:'#4cd7f6' },
+  { id:'trail-last-days', brand:'Trail-A-Thon', type:'Reel', title:'Trail-A-Thon — Last Days reel v3', img:'trail-last-days.jpg', video:'trail-last-days', href:'https://www.instagram.com/trailathon', accent:'#ff8a4e' },
+  { id:'trail-missing-runner', brand:'Trail-A-Thon', type:'Reel', title:'Trail-A-Thon — Missing Runner reel', img:'trail-missing-runner.jpg', video:'trail-missing-runner', href:'https://www.instagram.com/trailathon', accent:'#ff8a4e' },
+  { id:'trail-post-20off', brand:'Trail-A-Thon', type:'Post', title:'20% Off Early Bird — post design', img:'trail-post-20off.jpg', href:'https://www.instagram.com/trailathon', accent:'#ff8a4e' },
+  { id:'trail-post-insert-km', brand:'Trail-A-Thon', type:'Post', title:'Insert KM, Collect Kit — post design', img:'trail-post-insert-km.jpg', href:'https://www.instagram.com/trailathon', accent:'#ff8a4e' },
+  { id:'trail-post-not-a-print', brand:'Trail-A-Thon', type:'Post', title:"Not a Print, It's a Trail — post design", img:'trail-post-not-a-print.jpg', href:'https://www.instagram.com/trailathon', accent:'#ff8a4e' },
+  { id:'64cl-butter-chicken', brand:'64 CL', type:'Post', title:'Butter Chicken Roll — creative post', img:'64cl-butter-chicken.jpg', href:'https://www.instagram.com/', accent:'#ffb84e' },
+  { id:'64cl-chicken-nuggets', brand:'64 CL', type:'Post', title:'Chicken Nuggets — creative post', img:'64cl-chicken-nuggets.jpg', href:'https://www.instagram.com/', accent:'#ffb84e' },
+  { id:'64cl-paneer-momos', brand:'64 CL', type:'Post', title:'Paneer Steam Momos — creative post', img:'64cl-paneer-momos.jpg', href:'https://www.instagram.com/', accent:'#ffb84e' },
   { id:'chatspark-reel', brand:'ChatSpark', type:'Reel', title:'ChatSpark — AI video editor assignment reel', img:'chatspark-reel.jpg', video:'chatspark-reel', href:'https://www.instagram.com/', accent:'#a78bfa' },
 ];
-const WORK_BRANDS = ['All Work','Event Hub','FinkiBaat','FinMind','Robus India','Trail-A-Thon','Limestone','Shubham Associate','ChatSpark'];
+const WORK_BRANDS = ['All Work','Event Hub','FinkiBaat','FinMind','Robus India','Trail-A-Thon','Limestone','Shubham Associate','64 CL','ChatSpark'];
 const WORK_TYPES = ['All','Reel','Carousel','Post','Thumbnail'];
 const TYPE_STYLE = { Reel:['▶ REEL','#ff4ecd'], Carousel:['▦ CAROUSEL','#4cd7f6'], Thumbnail:['◈ THUMBNAIL','#f6c26b'], Post:['▣ POST','#7ee0a3'] };
 
@@ -225,7 +234,12 @@ const WorkLightbox = ({ item, onClose }) => {
   useEffect(() => {
     let live = true;
     if (item?.video) {
-      import(`./videos/${item.video}.js`).then((m) => { if (live) setSrc(m.default); }).catch(() => {});
+      import(`./videos/${item.video}.js`).then(async (m) => {
+        if (Array.isArray(m.default)) {
+          const parts = await Promise.all(m.default.map((n) => import(`./videos/${n}.js`).then((x) => x.default)));
+          if (live) setSrc(parts.join(''));
+        } else if (live) setSrc(m.default);
+      }).catch(() => {});
     }
     const esc = (e) => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', esc);
@@ -300,7 +314,7 @@ const Hero=({onPlay,entered})=>{
     style={{x:l2x,y:l2y,fontSize:'clamp(4.5rem,15vw,12rem)',opacity:.12,lineHeight:1,top:'7%',left:'-2%'}}>CREATOR</motion.span>
   {chip('▶ REELS','TAP · IT PLAYS',PINK,{x:l1x,y:l1y,right:'7%',top:'21%'},'v4float 6s ease-in-out infinite')}
   {chip('AI VIDEO','3D · MOTION · VOICE',ORANGE,{x:l2x,y:l2y,right:'15%',bottom:'24%'},'v4float 7s ease-in-out infinite reverse')}
-  {chip('24 PIECES','REAL CLIENT WORK',CYAN,{x:l1x,y:l2y,right:'4%',bottom:'44%'},'v4float 8s ease-in-out infinite')}
+  {chip('33 PIECES','REAL CLIENT WORK',CYAN,{x:l1x,y:l2y,right:'4%',bottom:'44%'},'v4float 8s ease-in-out infinite')}
   <motion.div style={{opacity:fade}} className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 w-full pt-28 pb-24">
    <motion.div initial={{opacity:0,y:16}} animate={entered?{opacity:1,y:0}:{}} transition={{delay:.15}}
      className="inline-flex items-center gap-3 font-mono text-[9px] sm:text-[10px] tracking-[0.3em] border rounded-full px-4 py-2 mb-7"
@@ -372,7 +386,7 @@ const Horizontal=({onPlay})=>{
   <div className="sticky top-0 h-[100svh] overflow-hidden flex flex-col justify-center py-8 sm:py-10">
    <div aria-hidden className="absolute rounded-full pointer-events-none" style={{width:680,height:680,top:-260,right:-140,background:'radial-gradient(circle,rgba(255,106,0,.16),transparent 65%)',filter:'blur(44px)'}}/>
    <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8 w-full flex items-end justify-between gap-4 mb-4 sm:mb-5">
-    <div><p className="font-mono text-[10px] tracking-[0.42em] mb-2" style={{color:PINK}}>THE FILMSTRIP // 17 REELS</p>
+    <div><p className="font-mono text-[10px] tracking-[0.42em] mb-2" style={{color:PINK}}>THE FILMSTRIP // 20 REELS</p>
      <h2 className="font-display font-extrabold" style={{fontSize:'clamp(1.35rem,min(3.6vw,5.2svh),2.6rem)',lineHeight:1.15,overflow:'visible'}}>
       Keep scrolling.<br/><span className="v4-fire">Tap. It plays.</span></h2></div>
     <span className="font-mono text-[10px] tracking-[0.25em] hidden sm:block shrink-0" style={{color:'rgba(255,255,255,.45)'}}>SCROLL →</span></div>
@@ -440,7 +454,7 @@ const Experience=()=>(
     <motion.div initial={{scaleY:0}} whileInView={{scaleY:1}} viewport={{once:true}} transition={{duration:1.5,ease:EASE}}
       className="absolute left-[7px] sm:left-[13px] top-2 bottom-2 w-[3px] origin-top rounded-full" style={{background:`linear-gradient(${ORANGE},${PINK},${CYAN})`}}/>
     {[
-     {d:'9 DEC 2026 — PRESENT',t:'AI Video Editor · VBF Studios',href:'https://vbfstudios.com/',c:ORANGE,body:'AI reels, promo videos, thumbnails, carousels and social content for client brands — concept and storyboard to final render, captions and publish-ready files.',chips:['Event Hub','FinkiBaat','FinMind','Robus India','Trail-A-Thon','Limestone','Shubham Associate']},
+     {d:'9 DEC 2026 — PRESENT',t:'AI Video Editor · VBF Studios',href:'https://vbfstudios.com/',c:ORANGE,body:'AI reels, promo videos, thumbnails, carousels and social content for client brands — concept and storyboard to final render, captions and publish-ready files.',chips:['Event Hub','FinkiBaat','FinMind','Robus India','Trail-A-Thon','Limestone','Shubham Associate','64 CL']},
      {d:'NOV 2026 — PRESENT',t:'Founder · ToolVerse / Aurelian Canvas / Pipsio Kids',c:PINK,body:'Three brands built from zero and run daily by automation engines I coded — content calendars, AI pipelines, multi-platform publishing.',chips:['57+ AI tools','16K art label','3D kids universe']},
      {d:'AUG — NOV 2025',t:'AI Full Stack Developer · MyVirtualMate, Melbourne (Remote)',c:CYAN,body:'Built and shipped web products with AI-assisted development, plus social media content for client projects.',chips:['Remote · Australia','Lovable · Cursor · n8n']},
     ].map((j,i)=>(
@@ -575,7 +589,7 @@ const CreatorMode=()=>{
   <ClientWork onPlay={setOpen}/>
   <Horizontal onPlay={setOpen}/>
   <Brands/>
-  <Marquee reverse items={['EVENT HUB','FINKIBAAT','FINMIND','ROBUS INDIA','TRAIL-A-THON','CHATSPARK','VBF STUDIOS']}/>
+  <Marquee reverse items={['EVENT HUB','FINKIBAAT','FINMIND','ROBUS INDIA','TRAIL-A-THON','64 CL','CHATSPARK','VBF STUDIOS']}/>
   <Experience/>
   <Services/>
   <Process/>
