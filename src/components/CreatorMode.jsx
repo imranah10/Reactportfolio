@@ -247,26 +247,35 @@ const WorkLightbox = ({ item, onClose }) => {
     return () => { live = false; window.removeEventListener('keydown', esc); document.body.style.overflow = ''; };
   }, [item, onClose]);
   if (!item) return null;
+  // Aspect per type: Reel + Thumbnail are 9:16, Post + Carousel are 4:5.
+  // Width is derived from the height actually available AFTER reserving
+  // 150px for overlay padding + caption + gap, so the whole piece —
+  // image, caption and close button — fits one screen with no scrolling
+  // and nothing cut, on laptop, desktop and mobile alike.
+  const tall = Boolean(item.video) || item.type === 'Thumbnail';
+  const lightboxWidth = tall
+    ? 'min(420px, 94vw, calc((100dvh - 150px) * 9 / 16))'
+    : 'min(560px, 94vw, calc((100dvh - 150px) * 4 / 5))';
   return (
-    <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} className="fixed inset-0 z-[90] bg-black/92 backdrop-blur-xl flex items-center justify-center p-4" onClick={onClose}>
+    <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} className="fixed inset-0 z-[120] h-[100dvh] overflow-hidden bg-black/92 backdrop-blur-xl flex items-center justify-center p-3 sm:p-4" onClick={onClose}>
       <motion.div initial={{scale:0.92,y:24}} animate={{scale:1,y:0}} exit={{scale:0.95,y:12}} transition={{duration:0.45,ease:EASE}}
-        className="relative w-full max-h-[94svh] overflow-y-auto v4-hide-scroll px-1 py-1" style={{maxWidth:item.video?'min(420px,calc(76svh * 9 / 16),92vw)':'min(560px,calc(82svh * 4 / 5),92vw)'}} onClick={(e)=>e.stopPropagation()}>
+        className="relative w-full max-h-full flex flex-col" style={{maxWidth:lightboxWidth}} onClick={(e)=>e.stopPropagation()}>
         <div className="absolute -inset-4 rounded-[2rem] blur-3xl opacity-30 pointer-events-none" style={{background:item.accent}} />
-        <div className="relative rounded-[1.6rem] overflow-hidden border border-white/15 bg-black shadow-2xl">
+        <div className="relative shrink min-h-0 rounded-[1.6rem] overflow-hidden border border-white/15 bg-black shadow-2xl">
           {item.video ? (
-            src ? <video src={src} poster={CLIENT_IMAGES[item.img]} controls autoPlay playsInline preload="metadata" className="block w-full h-auto max-h-[76svh] object-contain bg-black" />
-            : <div className="relative"><img src={CLIENT_IMAGES[item.img]} alt={item.title} className="block w-full h-auto max-h-[76svh] object-contain opacity-70" />
+            src ? <video src={src} poster={CLIENT_IMAGES[item.img]} controls autoPlay playsInline preload="metadata" className="block w-full h-auto max-h-full object-contain bg-black" />
+            : <div className="relative"><img src={CLIENT_IMAGES[item.img]} alt={item.title} className="block w-full h-auto max-h-full object-contain opacity-70" />
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-white"><span className="w-14 h-14 rounded-full border-2 border-white/30 border-t-white animate-spin" /><span className="font-mono text-[10px] tracking-[0.3em]">LOADING REEL…</span></div></div>
           ) : item.slides ? (
             <div className="relative">
-              <img src={CLIENT_IMAGES[item.slides[slide]]} alt={`${item.title} slide ${slide+1}`} className="block w-full h-auto max-h-[82svh] object-contain bg-black" />
+              <img src={CLIENT_IMAGES[item.slides[slide]]} alt={`${item.title} slide ${slide+1}`} className="block w-full h-auto max-h-full object-contain bg-black" />
               <button aria-label="Previous slide" onClick={()=>setSlide((slide-1+item.slides.length)%item.slides.length)} className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 backdrop-blur text-white text-lg hover:bg-black/85">‹</button>
               <button aria-label="Next slide" onClick={()=>setSlide((slide+1)%item.slides.length)} className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 backdrop-blur text-white text-lg hover:bg-black/85">›</button>
-              <div className="absolute bottom-3 inset-x-0 flex justify-center gap-1.5">{item.slides.map((s,i)=>(<span key={s} className={`h-1.5 rounded-full transition-all ${i===slide?'w-6 bg-white':'w-1.5 bg-white/40'}`} />))}</div>
+              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex justify-center gap-1.5 px-2 py-1.5 rounded-full bg-black/45 backdrop-blur">{item.slides.map((s,i)=>(<span key={s} className={`h-1.5 rounded-full transition-all ${i===slide?'w-6 bg-white':'w-1.5 bg-white/40'}`} />))}</div>
             </div>
-          ) : <img src={CLIENT_IMAGES[item.img]} alt={item.title} className="block w-full h-auto max-h-[82svh] object-contain bg-black" />}
+          ) : <img src={CLIENT_IMAGES[item.img]} alt={item.title} className="block w-full h-auto max-h-full object-contain bg-black" />}
         </div>
-        <div className="relative mt-4 flex items-start justify-between gap-3">
+        <div className="relative shrink-0 mt-3 flex items-start justify-between gap-3">
           <div>
             <p className="font-mono text-[9px] tracking-[0.3em]" style={{color:item.accent}}>{item.brand.toUpperCase()} · {item.type.toUpperCase()}{item.slides?` · ${slide+1}/${item.slides.length}`:''}</p>
             <h4 className="font-display font-bold text-white text-lg leading-snug mt-1">{item.title}</h4>
